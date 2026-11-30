@@ -23,7 +23,7 @@ on the TV"*. **Your phone is the hub**: no extra device to buy, no account of ou
 
 ## Download
 
-**[Get it on Google Play](https://play.google.com/store/apps/details?id=dev.dosync.app)** — free, Android 8.0 or newer, and it updates itself.
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=dev.dosync.app&referrer=utm_source%3Dgithub%26utm_medium%3Dweb%26utm_campaign%3Dreadme)** — free, Android 8.0 or newer, and it updates itself.
 
 Or, without Google Play: download `DoSync-x.y.z.apk` from the [latest version ↓](../../releases/latest)
 and open it on your phone. The app tells you when a new version is out.
@@ -112,7 +112,7 @@ no hace falta comprar otro aparato ni crear una cuenta nuestra.
 
 ## Descargar
 
-**[Descárgala en Google Play](https://play.google.com/store/apps/details?id=dev.dosync.app)** — gratis, para Android 8.0 o más nuevo, y se actualiza sola.
+**[Descárgala en Google Play](https://play.google.com/store/apps/details?id=dev.dosync.app&referrer=utm_source%3Dgithub%26utm_medium%3Dweb%26utm_campaign%3Dreadme)** — gratis, para Android 8.0 o más nuevo, y se actualiza sola.
 
 O, sin Google Play: baja `DoSync-x.y.z.apk` de la [última versión ↓](../../releases/latest) y
 ábrelo en tu teléfono. La app te avisa cuando hay una versión nueva.
