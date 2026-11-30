@@ -252,6 +252,24 @@ una conexión de salida hacia el relevo y tu teléfono también; el relevo solo 
 **no puede leerlos**, porque van cifrados de punta a punta con la clave que acordaron el teléfono y
 el hub al vincularse. No hace falta abrir puertos en el router ni configurar nada.
 
+### Avisos estando afuera
+
+Una rutina con **"Avisarme con un sonido"** (por ejemplo "si el freezer pasa de −10°" o "si la cámara
+deja de responder") la corre el hub. El hub guarda el aviso y tu teléfono lo recoge en unos dos
+minutos, **aunque estés fuera de casa**, por el mismo relevo cifrado. Los avisos se pueden repetir
+cada 5, 15, 30 o 60 minutos mientras siga pasando, y quedan en Historial → Avisos.
+
+En **Ajustes → Hub DoSync** también puedes prender **"Avisarme si se pierde contacto con la casa"**:
+si tu teléfono no puede llegar al hub (un corte de luz o de internet en casa), te avisa a los 5, 15 o
+30 minutos, y te dice cuando vuelve el contacto.
+
+### Miembros y acciones delicadas
+
+Los teléfonos que vinculas después del primero son miembros: usan los aparatos, pero no cambian qué
+maneja el hub. Para destrabar una cerradura, abrir un portón o desarmar la alarma, un miembro necesita
+permiso del dueño: en **Ajustes → Hub DoSync**, el dueño prende **"Puede abrir cerraduras, portones y
+desarmar la alarma"** para ese teléfono. Solo el dueño ve quién hizo qué.
+
 ---
 
 ## Actualizaciones

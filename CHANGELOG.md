@@ -1,5 +1,13 @@
 # Novedades · Changelog
 
+## 0.5.0 · hub 0.1.9
+
+- Con un hub, los avisos de tus rutinas te llegan aunque estés fuera de casa, y DoSync puede avisarte si pierde contacto con tu casa; los avisos se pueden repetir y hay historial · With a hub, your routines' alerts reach you even away from home, and DoSync can warn you if it loses contact with your home; alerts can repeat and there's a history.
+- Rutinas por rango de temperatura y al amanecer o atardecer (calculado para tu casa sin usar tu ubicación); la hora de tu casa queda fija aunque viajes · Routines for a temperature range and at sunrise or sunset (worked out for your home without your location); your home's time stays fixed while you travel.
+- °F de punta a punta, también con Home Assistant, Hubitat y SmartThings · °F all the way through, including Home Assistant, Hubitat and SmartThings.
+- Más seguro: invitaciones que no pisan tus cuentas, permiso del dueño para destrabar, respaldos más fuertes, rutinas de la IA en pausa hasta revisarlas, y el hub no recibe contraseñas con cada orden · Safer: invitations that don't overwrite your accounts, owner permission to unlock, stronger backups, AI routines paused until you check them, and the hub doesn't receive passwords with each command.
+- Apagar el WiFi en casa ya no cuenta como irte, un temporizador perdido no corre al día siguiente, decimales, órdenes cortas como "luces apagadas" en todos los idiomas, y mejoras en WiZ, Daikin y Lutron · Turning the Wi-Fi off at home no longer counts as leaving, a missed timer doesn't run the next day, decimals, short commands like "lights off" in every language, and fixes for WiZ, Daikin and Lutron.
+
 ## 0.4.0
 
 - Más firme: si algo falla en una pantalla, la app no se cierra y "Reportar un problema" incluye qué falló (queda en tu teléfono hasta que lo mandas) · Sturdier: if something fails on a screen, the app doesn't close and "Report a problem" includes what failed (it stays on your phone until you send it).

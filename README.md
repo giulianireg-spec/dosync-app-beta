@@ -54,7 +54,9 @@ through an encrypted relay. See [the hub guide](hub/README.md), step by step.
   *Settings → Expose Ollama to the network*. While the computer is on, everything
   works except web search.
 - **Several homes** (yours, the beach house) and **family invited** with a one-time, encrypted code.
-- **Scenes and routines** that run with the app closed.
+- **Scenes and routines** that run with the app closed: at a time, at sunrise or sunset, when you
+  arrive or leave, or when a device changes (a temperature range, a door left open). They can **alert
+  you with their own sound**, and with a hub the alert reaches you even away from home.
 - **Infrared control** with the phone's IR blaster or a Broadlink.
 - **Sensitive actions wait for your confirmation**: unlocking a door, opening a
   gate, turning on an oven.
@@ -142,8 +144,10 @@ por un relevo cifrado. Ver [la guía del hub](hub/LEEME.md), paso a paso.
   *Settings → Expose Ollama to the network*. Mientras la computadora esté prendida,
   todo funciona salvo buscar en internet.
 - **Varios hogares** (tu casa, la de la playa) y **la familia invitada** con un código de un solo uso, cifrado.
-- **Escenas y rutinas** que funcionan con la app cerrada: a una hora, al llegar o
-  irte de casa, o cuando un aparato cambia.
+- **Escenas y rutinas** que funcionan con la app cerrada: a una hora, al amanecer o al
+  atardecer, al llegar o irte de casa, o cuando un aparato cambia (un rango de temperatura, una
+  puerta que quedó abierta). Pueden **avisarte con su propio sonido**, y con un hub el aviso te
+  llega aunque estés fuera de casa.
 - **Control infrarrojo** con el emisor del teléfono o un Broadlink: biblioteca de
   cientos de aires, teles y equipos.
 - **Lo delicado espera tu confirmación**: abrir una cerradura o un portón, prender

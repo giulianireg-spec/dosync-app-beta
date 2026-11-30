@@ -250,6 +250,24 @@ your phone both open outgoing connections to the relay; the relay only passes me
 **cannot read them**, because they are end-to-end encrypted with the key the phone and hub agreed
 on when linking. No router ports to open, nothing to set up.
 
+### Alerts while you're away
+
+A routine with **"Alert me with a sound"** (for example "if the freezer goes above −10°" or "if the
+camera stops responding") runs on the hub. The hub keeps the alert and your phone picks it up within
+about two minutes, **even when you're away from home**, through the same encrypted relay. Alerts can
+repeat every 5, 15, 30 or 60 minutes while the problem lasts, and they're listed in History → Alerts.
+
+In **Settings → DoSync hub** you can also turn on **"Alert me if contact with home is lost"**: if your
+phone can't reach the hub (a power or internet outage at home), it warns you after 5, 15 or 30
+minutes, and tells you when contact is back.
+
+### Members and sensitive actions
+
+Phones you link after the first one are members: they use the devices but don't change what the hub
+manages. To unlock a lock, open a gate or disarm the alarm, a member needs the owner's permission: in
+**Settings → DoSync hub**, the owner turns on **"Can unlock locks and gates and disarm the alarm"** for
+that phone. Only the owner sees who did what.
+
 ---
 
 ## Updates
