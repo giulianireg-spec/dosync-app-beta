@@ -1,5 +1,14 @@
 # Novedades · Changelog
 
+## 0.6.0 · hub 0.2.0
+
+- Tecla de micrófono en el widget: pedís con la voz sin abrir la app · Microphone key on the widget: ask by voice without opening the app.
+- Sensores MQTT en vivo, al instante, que disparan sus rutinas · Live MQTT sensors that trigger their routines instantly.
+- Errores de tipeo, "apagá todo" y "cerrá todo" sin IA · Typos, "turn everything off" and "close everything" without AI.
+- Portones, porteros y cerraduras siempre piden confirmación; "abrí el portón" funciona en un relé · Gates, door openers and locks always ask; "open the gate" works on a relay.
+- Con hub: Matter por WiFi, lo delicado de sus rutinas llega al teléfono, y un hub más seguro (volvé a correr el instalador una vez) · With a hub: Matter over Wi-Fi, sensitive routine steps reach your phone, and a safer hub (run the installer once more).
+- Arreglos: la aspiradora vuelve a la base, hogares nuevos sin rutinas ajenas, temperaturas absurdas, confirmaciones repetidas, italiano · Fixes: the vacuum goes home, new homes start clean, absurd temperatures, repeated confirmations, Italian.
+
 ## 0.5.0 · hub 0.1.9
 
 - Con un hub, los avisos de tus rutinas te llegan aunque estés fuera de casa, y DoSync puede avisarte si pierde contacto con tu casa; los avisos se pueden repetir y hay historial · With a hub, your routines' alerts reach you even away from home, and DoSync can warn you if it loses contact with your home; alerts can repeat and there's a history.

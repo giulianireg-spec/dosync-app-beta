@@ -188,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/giulianireg-spec/dosync-app-beta/ma
 ```
 
 The installer does everything in a couple of minutes:
-1. creates the hub folder (`/opt/dosync-hub`) and a dedicated user for the service;
+1. creates a dedicated user for the service, installs its own Node.js in `/opt/dosync-hub` (owned by root) and keeps the hub itself in `/var/lib/dosync-hub/app` (owned by that user, the only one that runs it: a compromised hub can't reach root). Re-running it on an older install moves the hub there;
 2. installs the Node.js version the hub uses, just for the hub (the system's is left alone);
 3. downloads the latest hub release from this repository and **checks its signature**: if it
    isn't signed by DoSync, it is not installed;
@@ -242,6 +242,14 @@ the phone.
 
 > Android TVs, Fire TVs (ADB) and Bosch Smart Home are paired with a key the phone keeps in its
 > secure chip and that never leaves it, so those devices stay on the phone.
+
+### Matter devices
+
+The hub is also a **Matter controller** over Wi-Fi (Matter over Thread isn't supported yet). In
+**Settings → DoSync hub**, the owner taps **Add a Matter device** and types the device's 11-digit
+pairing code (or the code under its QR). The hub joins it to its own Matter network and it shows up
+in the app like any other device. Matter devices stay on the hub: they aren't handed back to the
+phone, and they're removed if you unlink the hub.
 
 ## 4. Away from home
 

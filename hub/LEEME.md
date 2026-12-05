@@ -188,7 +188,7 @@ curl -fsSL https://raw.githubusercontent.com/giulianireg-spec/dosync-app-beta/ma
 ```
 
 El instalador hace todo solo, en un par de minutos:
-1. prepara la carpeta del hub (`/opt/dosync-hub`) y un usuario propio para el servicio;
+1. crea un usuario propio para el servicio, instala su Node.js en `/opt/dosync-hub` (de root) y deja el hub en `/var/lib/dosync-hub/app` (de ese usuario, el único que lo ejecuta: un hub comprometido no llega a root). Si lo corrés sobre una instalación de antes, la muda ahí;
 2. instala la versión de Node.js que usa el hub, solo para él (no toca la del sistema);
 3. baja la última versión del hub de este repositorio y **comprueba su firma**: si la firma no es
    de DoSync, no la instala;
@@ -244,6 +244,14 @@ teléfono.
 > Las teles Android TV, los Fire TV (ADB) y Bosch Smart Home se emparejan con una clave que el
 > teléfono guarda en su chip seguro y que nunca sale de él; por eso esos aparatos quedan en el
 > teléfono.
+
+### Aparatos Matter
+
+El hub también es un **controlador Matter** por WiFi (Matter por Thread todavía no). En **Ajustes →
+Hub DoSync**, el dueño toca **Agregar un aparato Matter** y escribe el código de 11 dígitos del aparato
+(o el que está debajo de su QR). El hub lo suma a su propia red Matter y aparece en la app como
+cualquier otro aparato. Los aparatos Matter quedan en el hub: no se devuelven al teléfono, y se
+quitan si desvinculás el hub.
 
 ## 4. Fuera de casa
 

@@ -4,14 +4,19 @@
 #   curl -fsSL https://raw.githubusercontent.com/giulianireg-spec/dosync-app-beta/main/hub/install.sh | sudo sh
 #
 # Para Raspberry Pi OS, Debian, Ubuntu y cualquier Linux con systemd (64 bits, ARM o Intel/AMD).
-# Instala todo en /opt/dosync-hub (incluido su propio Node.js, sin tocar el del sistema), crea
-# el servicio "dosync-hub", lo arranca y muestra el QR para vincular el celular.
-# Volver a correrlo actualiza o repara la instalación sin perder lo vinculado.
+# Instala su propio Node.js en /opt/dosync-hub (sin tocar el del sistema), el hub en
+# /var/lib/dosync-hub/app, crea el servicio "dosync-hub", lo arranca y muestra el QR para vincular
+# el celular. Volver a correrlo actualiza o repara la instalación sin perder lo vinculado.
+#
+# Quién es dueño de qué: /opt/dosync-hub (Node.js) es de root, porque root lo ejecuta (este
+# instalador, "sudo dosync-hub …"). El hub se actualiza solo, así que sus versiones son del usuario
+# dosync-hub, y solo ese usuario las ejecuta: un hub comprometido no puede llegar a root.
 set -eu
 
 REPO="giulianireg-spec/dosync-app-beta"
 ROOT=/opt/dosync-hub
 DATA=/var/lib/dosync-hub
+APP=$DATA/app
 NODE_VERSION=24.22.2
 PUBKEY=86117a02ba966a63ef7934d4d29367d53782fd6a0eafbe8cb98bc049d8b5e5ee
 
@@ -32,8 +37,22 @@ for c in curl tar openssl; do command -v $c >/dev/null || { apt-get update -qq &
 say "1/4  Preparando la carpeta del hub"
 id dosync-hub >/dev/null 2>&1 || useradd --system --home "$DATA" --shell /usr/sbin/nologin dosync-hub
 for g in gpio bluetooth dialout video; do getent group $g >/dev/null && usermod -aG $g dosync-hub || true; done
-mkdir -p "$ROOT/versions" "$DATA"
+mkdir -p "$ROOT" "$DATA" "$APP/versions"
 chown dosync-hub:dosync-hub "$DATA"; chmod 700 "$DATA"
+# Instalaciones de antes: las versiones estaban en /opt/dosync-hub, del usuario del hub (y root
+# ejecutaba Node desde ahí). Se mudan a la carpeta del hub y /opt/dosync-hub vuelve a ser de root.
+if [ -d "$ROOT/versions" ]; then
+  cp -a "$ROOT/versions/." "$APP/versions/" 2>/dev/null || true
+  for l in current previous; do
+    if [ -L "$ROOT/$l" ]; then v=$(basename "$(readlink "$ROOT/$l")"); [ -d "$APP/versions/$v" ] && ln -sfn "$APP/versions/$v" "$APP/$l"; fi
+  done
+  for f in pending failed; do [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$APP/$f"; done
+  rm -rf "$ROOT/versions" "$ROOT/current" "$ROOT/previous" "$ROOT/pending" "$ROOT/failed" "$ROOT"/.*.tmp
+  # El usuario del hub podía cambiar lo que había en /opt/dosync-hub: el Node.js de ahí no se
+  # ejecuta (ni para ver su versión). Se baja de nuevo y se verifica.
+  rm -rf "$ROOT/node" "$ROOT/node.new"
+fi
+chown -R root:root "$ROOT"; chmod 755 "$ROOT"
 
 say "2/4  Instalando Node.js $NODE_VERSION (solo para el hub)"
 if [ ! -x "$ROOT/node/bin/node" ] || [ "$("$ROOT/node/bin/node" --version)" != "v$NODE_VERSION" ]; then
@@ -43,10 +62,14 @@ if [ ! -x "$ROOT/node/bin/node" ] || [ "$("$ROOT/node/bin/node" --version)" != "
   curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt" -o "$TMP/SUMS"
   (cd "$TMP" && grep " $F\$" SUMS | sha256sum -c - >/dev/null) || fail "la descarga de Node.js no coincide con su suma de control."
   rm -rf "$ROOT/node.new" && mkdir -p "$ROOT/node.new"
-  tar -xJf "$TMP/$F" -C "$ROOT/node.new" --strip-components=1
+  # Sin conservar el dueño del archivo (uid 1001 en el tar de Node.js): si en el equipo hay un usuario
+  # con ese número, podría cambiar el Node.js que ejecuta root.
+  tar -xJf "$TMP/$F" -C "$ROOT/node.new" --strip-components=1 --no-same-owner
+  chown -R root:root "$ROOT/node.new"
   rm -rf "$ROOT/node" && mv "$ROOT/node.new" "$ROOT/node"
   rm -rf "$TMP"
 fi
+chown -R root:root "$ROOT/node"
 NODE="$ROOT/node/bin/node"
 
 say "3/4  Descargando el hub DoSync (versión firmada del repositorio)"
@@ -70,19 +93,23 @@ const key=c.createPublicKey({key:Buffer.concat([Buffer.from("302a300506032b65700
 const msg=Buffer.concat([Buffer.from("dosync-hub "+v+"\n"),fs.readFileSync(f)]);
 process.exit(c.verify(null,msg,key,Buffer.from(fs.readFileSync(s,"utf8").trim(),"hex"))?0:1);
 ' "$VERSION" "$TMP/dosync-hub.js" "$TMP/dosync-hub.js.sig" "$PUBKEY" || fail "la descarga no tiene la firma de DoSync."
-mkdir -p "$ROOT/versions/$VERSION"
-cp "$TMP/dosync-hub.js" "$ROOT/versions/$VERSION/dosync-hub.js"
+mkdir -p "$APP/versions/$VERSION"
+cp "$TMP/dosync-hub.js" "$APP/versions/$VERSION/dosync-hub.js"
 rm -rf "$TMP"
-ln -sfn "$ROOT/versions/$VERSION" "$ROOT/current"
-rm -f "$ROOT/pending"
-chown -R dosync-hub:dosync-hub "$ROOT/versions"
-# El hub se actualiza solo: necesita poder escribir sus versiones y cambiar "current".
-chown dosync-hub:dosync-hub "$ROOT"
-chown -h dosync-hub:dosync-hub "$ROOT/current"
+ln -sfn "$APP/versions/$VERSION" "$APP/current"
+rm -f "$APP/pending"
+# El hub se actualiza solo: sus versiones y "current" son suyos (y solo él los ejecuta).
+chown -R dosync-hub:dosync-hub "$APP"
+chown -h dosync-hub:dosync-hub "$APP/current"
 
+# El comando: siempre como el usuario del hub (aunque se lo llame con sudo), nunca como root.
 cat > /usr/local/bin/dosync-hub <<SH
 #!/bin/sh
-exec "$NODE" "$ROOT/current/dosync-hub.js" "\$@"
+if [ "\$(id -u)" -eq 0 ]; then
+  exec runuser -u dosync-hub -- env DOSYNC_HUB_DATA=$DATA DOSYNC_HUB_ROOT=$APP "$NODE" "$APP/current/dosync-hub.js" "\$@"
+fi
+[ "\$(id -un)" = dosync-hub ] || { echo "Usa: sudo dosync-hub \$*" >&2; exit 1; }
+exec env DOSYNC_HUB_DATA=$DATA DOSYNC_HUB_ROOT=$APP "$NODE" "$APP/current/dosync-hub.js" "\$@"
 SH
 chmod 755 /usr/local/bin/dosync-hub
 
@@ -96,8 +123,8 @@ Wants=network-online.target
 [Service]
 User=dosync-hub
 Environment=DOSYNC_HUB_DATA=$DATA
-Environment=DOSYNC_HUB_ROOT=$ROOT
-ExecStart=$NODE $ROOT/current/dosync-hub.js
+Environment=DOSYNC_HUB_ROOT=$APP
+ExecStart=$NODE $APP/current/dosync-hub.js
 Restart=always
 RestartSec=3
 # Puede usar la red de la casa (incluido el broadcast para encontrar aparatos), nada más.
@@ -106,7 +133,7 @@ NoNewPrivileges=true
 ProtectSystem=full
 ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=$ROOT $DATA
+ReadWritePaths=$DATA
 
 [Install]
 WantedBy=multi-user.target
