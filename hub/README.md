@@ -213,11 +213,11 @@ The code works **once, for 10 minutes**. To link another phone, or if it expired
 new one:
 
 ```bash
-dosync-hub vincular
+sudo dosync-hub vincular
 ```
 
-If the hub has a screen, you can also see the QR code in its browser at `http://localhost:47300`.
-For safety, that page doesn't show the code to other devices on the network.
+For safety, the code is only shown in the hub's terminal: the page at `http://localhost:47300` and
+the hub's log never show it.
 
 **Settings → DoSync hub** then shows "Connected", the hub version and how many devices it handles.
 
@@ -284,7 +284,7 @@ The hub checks for new versions every 6 hours, **only in this repository** (`hub
 releases). Before installing one it checks the DoSync signature. If a new version doesn't start
 properly, it rolls back to the previous one by itself.
 
-To see the version: `dosync-hub version`.
+To see the version: `sudo dosync-hub version`.
 
 ## Hub hardware
 
@@ -305,11 +305,11 @@ infrared emitter:
 
 | Command | What it does |
 |---|---|
-| `dosync-hub vincular` | shows a new QR code to link a phone |
-| `dosync-hub teléfonos` | lists the linked phones and which ones are owners |
-| `dosync-hub dueño 2` | makes phone number 2 an owner (if you lost the owner's phone) |
-| `dosync-hub estado` | tells whether the hub is running and its version |
-| `dosync-hub version` | the installed version |
+| `sudo dosync-hub vincular` | shows a new QR code to link a phone |
+| `sudo dosync-hub teléfonos` | lists the linked phones and which ones are owners |
+| `sudo dosync-hub dueño 2` | makes phone number 2 an owner (if you lost the owner's phone) |
+| `sudo dosync-hub estado` | tells whether the hub is running and its version |
+| `sudo dosync-hub version` | the installed version |
 | `sudo systemctl restart dosync-hub` | restarts the hub |
 | `journalctl -u dosync-hub -n 50` | the hub's latest log lines |
 
@@ -335,9 +335,9 @@ sudo userdel dosync-hub
 ## Troubleshooting
 
 - **"I couldn't find a DoSync hub on this network"**: the phone must be on the same Wi-Fi as the
-  hub. Check the hub is running with `dosync-hub estado`.
+  hub. Check the hub is running with `sudo dosync-hub estado`.
 - **"The hub isn't waiting to be linked"**: the code expired or was used. Get a new one with
-  `dosync-hub vincular`.
+  `sudo dosync-hub vincular`.
 - **The installer says the device is 32-bit**: install Raspberry Pi OS (64-bit) (Raspberry Pi
   Imager → Raspberry Pi OS (64-bit)).
 

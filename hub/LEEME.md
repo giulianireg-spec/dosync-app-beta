@@ -213,11 +213,11 @@ El código vale **una sola vez y por 10 minutos**. Para vincular otro teléfono,
 pide uno nuevo en el equipo del hub:
 
 ```bash
-dosync-hub vincular
+sudo dosync-hub vincular
 ```
 
-Si el hub tiene pantalla, también puedes ver el QR en su navegador, en `http://localhost:47300`.
-Por seguridad, desde otro equipo de la red esa página no muestra el código.
+Por seguridad, el código solo se ve en la terminal del hub: ni la página `http://localhost:47300`
+ni el registro del hub lo muestran.
 
 En **Ajustes → Hub DoSync** vas a ver "Conectado", la versión del hub y cuántos aparatos maneja.
 
@@ -286,7 +286,7 @@ El hub busca versiones nuevas cada 6 horas, **solo en este repositorio** (versio
 Antes de instalar una comprueba que esté firmada por DoSync. Si una versión nueva no arranca bien,
 vuelve sola a la anterior.
 
-Para ver la versión: `dosync-hub version`.
+Para ver la versión: `sudo dosync-hub version`.
 
 ## Hardware del hub
 
@@ -306,11 +306,11 @@ función sigue disponible y te dice qué sumar, como pasa en un teléfono sin em
 
 | Comando | Qué hace |
 |---|---|
-| `dosync-hub vincular` | muestra un QR nuevo para vincular un teléfono |
-| `dosync-hub teléfonos` | lista los teléfonos vinculados y cuáles son dueños |
-| `dosync-hub dueño 2` | hace dueño al teléfono número 2 (si perdiste el teléfono dueño) |
-| `dosync-hub estado` | dice si el hub está funcionando y qué versión tiene |
-| `dosync-hub version` | la versión instalada |
+| `sudo dosync-hub vincular` | muestra un QR nuevo para vincular un teléfono |
+| `sudo dosync-hub teléfonos` | lista los teléfonos vinculados y cuáles son dueños |
+| `sudo dosync-hub dueño 2` | hace dueño al teléfono número 2 (si perdiste el teléfono dueño) |
+| `sudo dosync-hub estado` | dice si el hub está funcionando y qué versión tiene |
+| `sudo dosync-hub version` | la versión instalada |
 | `sudo systemctl restart dosync-hub` | reinicia el hub |
 | `journalctl -u dosync-hub -n 50` | las últimas líneas del registro del hub |
 
@@ -335,9 +335,9 @@ sudo userdel dosync-hub
 ## Problemas comunes
 
 - **"No encontré ningún hub DoSync en esta red"**: el teléfono tiene que estar en el mismo WiFi que
-  el hub. Comprueba que el hub funciona con `dosync-hub estado`.
+  el hub. Comprueba que el hub funciona con `sudo dosync-hub estado`.
 - **"El hub no está esperando una vinculación"**: el código venció o ya se usó. Pide uno nuevo con
-  `dosync-hub vincular`.
+  `sudo dosync-hub vincular`.
 - **El instalador dice que el equipo es de 32 bits**: instala Raspberry Pi OS de 64 bits (Raspberry
   Pi Imager → Raspberry Pi OS (64-bit)).
 
