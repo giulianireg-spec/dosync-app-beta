@@ -1,5 +1,14 @@
 # Novedades · Changelog
 
+## 0.6.1 · hub 0.2.1
+
+- Mucha menos batería: con la app cerrada, DoSync ya no trabaja entre una revisión y otra, y las escenas liberan el teléfono en segundos · Much less battery: with the app closed, DoSync no longer works between checks, and scenes free the phone within seconds.
+- Las rutinas que guardas poco antes de su hora corren a tiempo · Routines saved shortly before their time run on time.
+- Válvulas de radiador Tuya: temperatura correcta y controles de calefacción · Tuya radiator valves: correct temperature and heating controls.
+- "Apaga todo en el living" apaga solo el living, "desarma todo" ya no apaga las luces, y más errores de tipeo · "Turn everything off in the living room" turns off only that room, "disarm everything" no longer turns off the lights, and more typos understood.
+- Más seguro: el micrófono del widget respeta el bloqueo de la app, y una función que el aparato no declara pide confirmación · Safer: the widget microphone follows the app lock, and a function the device doesn't declare asks for confirmation.
+- MQTT por la conexión en vivo y sin cientos de conexiones a un broker caído; el hub muestra el código de vinculación solo en su terminal · MQTT over the live connection and no flood of connections to a broker that's down; the hub shows the linking code only on its terminal.
+
 ## 0.6.0 · hub 0.2.0
 
 - Tecla de micrófono en el widget: pedís con la voz sin abrir la app · Microphone key on the widget: ask by voice without opening the app.
