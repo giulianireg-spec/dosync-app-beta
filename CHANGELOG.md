@@ -1,5 +1,12 @@
 # Novedades · Changelog
 
+## 0.6.2
+
+- Termostatos Tuya detrás de un gateway Zigbee: ahora aparecen y se controlan · Tuya thermostats behind a Zigbee gateway now show up and can be controlled.
+- Nuevo botón "Buscar aparatos nuevos" en las cuentas de la nube, sin desconectarlas · New "Find new devices" button on cloud accounts, no need to disconnect them.
+- Los ajustes de aparatos Tuya ya no aparecen con nombres en chino · Tuya device settings no longer show up with Chinese names.
+- La temperatura se redondea al paso que acepta cada termostato · The temperature is rounded to the step each thermostat accepts.
+
 ## 0.6.1 · hub 0.2.1
 
 - Mucha menos batería: con la app cerrada, DoSync ya no trabaja entre una revisión y otra, y las escenas liberan el teléfono en segundos · Much less battery: with the app closed, DoSync no longer works between checks, and scenes free the phone within seconds.
