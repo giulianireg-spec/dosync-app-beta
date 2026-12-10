@@ -1,5 +1,9 @@
 # Novedades · Changelog
 
+## 0.6.3
+
+- "Buscar aparatos nuevos" nombra los aparatos de la nube que DoSync todavía no sabe manejar, con el detalle en Historial · "Find new devices" names the cloud devices DoSync can't control yet, with the details in History.
+
 ## 0.6.2
 
 - Termostatos Tuya detrás de un gateway Zigbee: ahora aparecen y se controlan · Tuya thermostats behind a Zigbee gateway now show up and can be controlled.
