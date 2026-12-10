@@ -1,5 +1,12 @@
 # Novedades · Changelog
 
+## 0.6.4
+
+- Agrega por su ID un aparato Tuya que está en Smart Life pero no aparece · Add a Tuya device by its ID when it's in Smart Life but doesn't show up.
+- Más seguro: desarmar una alarma Smart Life, las puertas de calle, reanudar un horno y desconectar una cuenta piden confirmación · Safer: disarming a Smart Life alarm, street doors, resuming an oven and disconnecting an account ask first.
+- "Apaga todo menos la cocina" con errores de tipeo ya no apaga solo la cocina · "Turn off everything except the kitchen" with typos no longer turns off only the kitchen.
+- °F y reloj de 12 horas también en las rutinas con la app cerrada · °F and 12-hour clock in routines with the app closed too.
+
 ## 0.6.3
 
 - "Buscar aparatos nuevos" nombra los aparatos de la nube que DoSync todavía no sabe manejar, con el detalle en Historial · "Find new devices" names the cloud devices DoSync can't control yet, with the details in History.
