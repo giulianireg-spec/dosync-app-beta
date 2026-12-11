@@ -1,5 +1,10 @@
 # Novedades · Changelog
 
+## 0.6.5
+
+- Un toque en un aparato abre sus controles; mantener apretado lo prende o apaga · Tapping a device opens its controls; press and hold turns it on or off.
+- Los termostatos muestran en grande la temperatura del cuarto, prendidos o apagados · Thermostats show the room temperature in big numbers, on or off.
+
 ## 0.6.4
 
 - Agrega por su ID un aparato Tuya que está en Smart Life pero no aparece · Add a Tuya device by its ID when it's in Smart Life but doesn't show up.
