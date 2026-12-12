@@ -1,5 +1,9 @@
 # Novedades · Changelog
 
+## 0.6.6
+
+- Un teléfono vinculado a un hub ve y maneja todos sus aparatos, también los que pasó otro teléfono · A phone linked to a hub sees and controls all its devices, including the ones another phone handed over.
+
 ## 0.6.5
 
 - Un toque en un aparato abre sus controles; mantener apretado lo prende o apaga · Tapping a device opens its controls; press and hold turns it on or off.
