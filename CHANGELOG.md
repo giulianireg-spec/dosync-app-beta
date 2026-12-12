@@ -1,5 +1,9 @@
 # Novedades · Changelog
 
+## 0.6.7
+
+- El teléfono que hace de hub puede compartir con los teléfonos vinculados los aparatos de su propia app · The phone that is the hub can share its own app's devices with the linked phones.
+
 ## 0.6.6
 
 - Un teléfono vinculado a un hub ve y maneja todos sus aparatos, también los que pasó otro teléfono · A phone linked to a hub sees and controls all its devices, including the ones another phone handed over.
