@@ -113,6 +113,11 @@ marca los aparatos (o todos) y toca **Guardar**. Viajan cifrados, junto con lo q
 para manejarlos. **Solo los aparatos que le pasas se pueden manejar desde afuera.** Más detalles en
 [Pasarle tus aparatos al hub](#3-pasarle-tus-aparatos-al-hub).
 
+Si también agregaste aparatos en DoSync **en el teléfono viejo**, compártelos desde ahí: en
+**Ajustes → Hub DoSync → Este teléfono como hub**, toca **Compartir aparatos de este teléfono**,
+márcalos y toca **Guardar**. Los teléfonos vinculados los reciben al instante; desmarca uno para dejar
+de compartirlo. (Desde la 0.6.7.)
+
 ### 5. Dejarlo en su lugar
 
 - **Enchúfalo** y déjalo donde el WiFi llegue bien. Si tiene la opción de **cargar solo hasta el
@@ -237,6 +242,10 @@ teléfono, que es el que sabe dónde estás).
 El primer teléfono que vinculas es el **dueño** del hub; los que siguen, **miembros**: usan los
 aparatos, pero solo un dueño elige qué maneja el hub, le pasa rutinas y desvincula a otros teléfonos.
 En **Ajustes → Hub DoSync** ves los teléfonos vinculados, puedes hacer dueño a otro y ver quién hizo qué.
+
+Cada teléfono vinculado ve todos los aparatos del hub, también los que le pasó otro teléfono, y los
+maneja a través del hub (desde la 0.6.6). En ese teléfono puedes renombrar uno o cambiarlo de cuarto
+sin cambiarlo para los demás.
 
 Para devolver un aparato al teléfono, desmárcalo y guarda. Si desvinculas el hub, todos vuelven al
 teléfono.

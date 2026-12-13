@@ -116,6 +116,10 @@ check the devices (or all of them) and tap **Save**. They travel encrypted, toge
 hub needs to control them. **Only the devices you hand over can be controlled from outside.** More
 details in [Hand your devices over to the hub](#3-hand-your-devices-over-to-the-hub).
 
+If you also added devices in DoSync **on the old phone itself**, share them from there: in
+**Settings → DoSync hub → This phone as a hub**, tap **Share this phone's devices**, check them and tap
+**Save**. The linked phones get them right away; uncheck one to stop sharing it. (Since 0.6.7.)
+
 ### 5. Leave it in place
 
 - **Plug it in** and leave it where the Wi-Fi reaches well. If it can **limit charging to 80%**
@@ -236,6 +240,10 @@ stay on the phone, which is the one that knows where you are).
 The first phone you link is the hub's **owner**; the next ones are **members**: they use the devices,
 but only an owner chooses what the hub controls, passes it routines and unlinks other phones. In
 **Settings → DoSync hub** you can see the linked phones, make another one owner, and see who did what.
+
+Every linked phone sees all the devices on the hub, including the ones another phone handed over,
+and controls them through the hub (since 0.6.6). On that phone you can rename one or move it to
+another room without changing it for the others.
 
 To give a device back to the phone, uncheck it and save. If you unlink the hub, they all go back to
 the phone.
