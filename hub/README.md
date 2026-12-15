@@ -106,6 +106,15 @@ With your everyday phone **on your home Wi-Fi**:
 2. If the camera doesn't open the app: in DoSync go to **Settings → DoSync hub → Link a hub** and
    type the code shown under the QR code.
 
+Before showing the code, the old phone asks whether the phone you're about to link is an **owner's** or
+a **member's** (since 0.6.9):
+- **Owner**: chooses which devices the hub controls and who it answers to, hands it routines, and can
+  open locks and gates. Usually yours.
+- **Member**: uses the devices. To open a lock or a gate, or disarm the alarm, they need your
+  permission, which you give on the old phone or on yours.
+
+You can change it whenever you like with **Make owner** or **Make member**, under each phone.
+
 The code is valid **once, for 10 minutes**. To link another phone (your partner's, for example) or
 if it expired, tap **Link another phone** on the old phone.
 
@@ -237,8 +246,9 @@ through the hub. Routines at a time of day, or when another device changes, whos
 the hub are **run by the hub itself**, even with the phone off ("when I arrive / leave" routines
 stay on the phone, which is the one that knows where you are).
 
-The first phone you link is the hub's **owner**; the next ones are **members**: they use the devices,
-but only an owner chooses what the hub controls, passes it routines and unlinks other phones. In
+On a Raspberry Pi or a computer, the first phone you link is the hub's **owner** and the next ones are
+**members**. On an old phone, you choose it each time you link one. Members use the devices, but only
+an owner chooses what the hub controls, passes it routines and unlinks other phones. In
 **Settings → DoSync hub** you can see the linked phones, make another one owner, and see who did what.
 
 Every linked phone sees all the devices on the hub, including the ones another phone handed over,
@@ -279,8 +289,7 @@ minutes, and tells you when contact is back.
 
 ### Members and sensitive actions
 
-Phones you link after the first one are members: they use the devices but don't change what the hub
-manages. To unlock a lock, open a gate or disarm the alarm, a member needs the owner's permission: in
+Members use the devices but don't change what the hub manages. To unlock a lock, open a gate or disarm the alarm, a member needs the owner's permission: in
 **Settings → DoSync hub**, the owner turns on **"Can unlock locks and gates and disarm the alarm"** for
 that phone. Only the owner sees who did what.
 

@@ -103,6 +103,15 @@ Con tu teléfono de siempre **en el WiFi de tu casa**:
 2. Si la cámara no abre la app: en DoSync ve a **Ajustes → Hub DoSync → Vincular un hub** y
    escribe el código que aparece debajo del QR.
 
+Antes de mostrar el código, el teléfono viejo te pregunta si el que vas a vincular es de un **dueño** o
+de un **miembro** (desde la 0.6.9):
+- **Dueño**: elige qué aparatos maneja el hub y a quién atiende, le pasa rutinas y puede abrir
+  cerraduras y portones. El tuyo, normalmente.
+- **Miembro**: usa los aparatos. Para abrir una cerradura o un portón, o desarmar la alarma, necesita
+  tu permiso, que le das en el teléfono viejo o en el tuyo.
+
+Puedes cambiarlo cuando quieras con **Hacer dueño** o **Hacer miembro**, debajo de cada teléfono.
+
 El código vale **una sola vez y por 10 minutos**. Para vincular otro teléfono (el de tu pareja,
 por ejemplo) o si se venció, toca **Vincular otro teléfono** en el teléfono viejo.
 
@@ -193,7 +202,7 @@ curl -fsSL https://raw.githubusercontent.com/giulianireg-spec/dosync-app-beta/ma
 ```
 
 El instalador hace todo solo, en un par de minutos:
-1. crea un usuario propio para el servicio, instala su Node.js en `/opt/dosync-hub` (de root) y deja el hub en `/var/lib/dosync-hub/app` (de ese usuario, el único que lo ejecuta: un hub comprometido no llega a root). Si lo corrés sobre una instalación de antes, la muda ahí;
+1. crea un usuario propio para el servicio, instala su Node.js en `/opt/dosync-hub` (de root) y deja el hub en `/var/lib/dosync-hub/app` (de ese usuario, el único que lo ejecuta: un hub comprometido no llega a root). Si lo corres sobre una instalación de antes, la muda ahí;
 2. instala la versión de Node.js que usa el hub, solo para él (no toca la del sistema);
 3. baja la última versión del hub de este repositorio y **comprueba su firma**: si la firma no es
    de DoSync, no la instala;
@@ -239,7 +248,8 @@ del hub. Las rutinas por horario, o de "cuando otro aparato cambia", con todos s
 **las corre el hub solo**, aunque el teléfono esté apagado (las de "al llegar / al irme" siguen en el
 teléfono, que es el que sabe dónde estás).
 
-El primer teléfono que vinculas es el **dueño** del hub; los que siguen, **miembros**: usan los
+En una Raspberry Pi o una computadora, el primer teléfono que vinculas es el **dueño** del hub; los que
+siguen, **miembros**. En un teléfono viejo, lo eliges al vincular cada uno. Los miembros usan los
 aparatos, pero solo un dueño elige qué maneja el hub, le pasa rutinas y desvincula a otros teléfonos.
 En **Ajustes → Hub DoSync** ves los teléfonos vinculados, puedes hacer dueño a otro y ver quién hizo qué.
 
@@ -260,7 +270,7 @@ El hub también es un **controlador Matter** por WiFi (Matter por Thread todaví
 Hub DoSync**, el dueño toca **Agregar un aparato Matter** y escribe el código de 11 dígitos del aparato
 (o el que está debajo de su QR). El hub lo suma a su propia red Matter y aparece en la app como
 cualquier otro aparato. Los aparatos Matter quedan en el hub: no se devuelven al teléfono, y se
-quitan si desvinculás el hub.
+quitan si desvinculas el hub.
 
 ## 4. Fuera de casa
 
@@ -282,8 +292,7 @@ si tu teléfono no puede llegar al hub (un corte de luz o de internet en casa), 
 
 ### Miembros y acciones delicadas
 
-Los teléfonos que vinculas después del primero son miembros: usan los aparatos, pero no cambian qué
-maneja el hub. Para destrabar una cerradura, abrir un portón o desarmar la alarma, un miembro necesita
+Los miembros usan los aparatos, pero no cambian qué maneja el hub. Para destrabar una cerradura, abrir un portón o desarmar la alarma, un miembro necesita
 permiso del dueño: en **Ajustes → Hub DoSync**, el dueño prende **"Puede abrir cerraduras, portones y
 desarmar la alarma"** para ese teléfono. Solo el dueño ve quién hizo qué.
 

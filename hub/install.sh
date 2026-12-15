@@ -53,6 +53,12 @@ as_hub sh -c 'for p in "$1" "$1/versions"; do [ -L "$p" ] && rm -f "$p"; done; m
 # ejecutaba Node desde ahí). Se mudan a la carpeta del hub y /opt/dosync-hub vuelve a ser de root.
 # La copia la hace el usuario del hub (sin seguir enlaces): son sus archivos y van a su carpeta.
 if [ -d "$ROOT/versions" ]; then
+  # Primero, que el hub viejo deje de poder tocar /opt/dosync-hub: sigue corriendo y la carpeta es
+  # suya. Si no, entre borrar su Node.js y devolverle la carpeta a root, un hub comprometido ponía
+  # otro "node" ahí y root lo ejecutaba unas líneas más abajo (al mirar su versión).
+  systemctl stop dosync-hub 2>/dev/null || true
+  pkill -KILL -u dosync-hub 2>/dev/null || true
+  chown root:root "$ROOT"; chmod 755 "$ROOT"
   as_hub cp -a --no-dereference "$ROOT/versions/." "$APP/versions/" 2>/dev/null || true
   for l in current previous; do
     if [ -L "$ROOT/$l" ]; then v=$(basename "$(readlink "$ROOT/$l")"); case "$v" in *[!0-9.]*|'') continue ;; esac; as_hub sh -c '[ -d "$1/versions/$2" ] && ln -sfn "$1/versions/$2" "$1/$3"' _ "$APP" "$v" "$l" || true; fi

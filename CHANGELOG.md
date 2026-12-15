@@ -1,5 +1,20 @@
 # Novedades · Changelog
 
+## 0.6.9 · hub 0.2.2
+
+- La búsqueda encuentra las luces WiFi (sobre todo WiZ) a la primera · The search finds WiFi lights (WiZ above all) the first time.
+- Las escenas y las rutinas se pueden editar · Scenes and routines can be edited.
+- Las órdenes con hora ya no se hacen en el momento · Orders with a time are no longer done right away.
+- Teléfono como hub: al vincular, eliges si el teléfono es de un dueño o de un miembro · Phone as a hub: when linking, you choose whether the phone is an owner's or a member's.
+- Los respaldos y las invitaciones llevan la hora de la casa · Backups and invitations carry the home's time.
+- Hub: arreglos de seguridad, se da cuenta si se cayó la conexión con el relevo y avisa si no puede guardar · Hub: security fixes, notices a dead relay connection and says when it can't save.
+
+## 0.6.8
+
+- Termostatos y aires que solo aceptan temperatura en las escenas hechas tocando · Temperature-only thermostats and ACs in scenes made by tapping.
+- Una rutina sin escena lo avisa arriba de Guardar · A routine without a scene says so above Save.
+- Los cambios de nombre y lugar del teléfono hub llegan a los vinculados · The hub phone's name and room edits reach the linked phones.
+
 ## 0.6.7
 
 - El teléfono que hace de hub puede compartir con los teléfonos vinculados los aparatos de su propia app · The phone that is the hub can share its own app's devices with the linked phones.
