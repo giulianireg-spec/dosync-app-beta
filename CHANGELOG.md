@@ -1,5 +1,15 @@
 # Novedades · Changelog
 
+## 0.6.10 · hub 0.2.3
+
+- Los lugares numerados ("Living 1", "Living 2") reciben solo su orden, también en preguntas · Numbered rooms ("Living 1", "Living 2") get only their own order, in questions too.
+- "Ponlas al 30%" se queda en el lugar que acabas de nombrar; si nombras algo que no tienes, lo dice en vez de hacer otra cosa · "Set them to 30%" stays in the room you just named; naming something you don't have gets a reply instead of a different action.
+- "Apaga todo en el dormitorio" apaga lo que hay ahí y se puede guardar como escena · "Turn off everything in the bedroom" turns off what's there and can be saved as a scene.
+- Las preguntas dictadas sin signos se entienden en los seis idiomas · Dictated questions without a question mark are understood in all six languages.
+- Portones y hornos en un relé piden confirmación con más nombres ("Portón2", "garage_door", "Horno1") · Gates and ovens on a relay ask for confirmation under more names.
+- Las teles dicen si de verdad pusieron lo que pediste; agregar por IP para cualquier marca · TVs tell you if they really played what you asked; add by IP for any brand.
+- Hub: desvincular un teléfono lo deja afuera en el momento · Hub: unlinking a phone cuts it off right away.
+
 ## 0.6.9 · hub 0.2.2
 
 - La búsqueda encuentra las luces WiFi (sobre todo WiZ) a la primera · The search finds WiFi lights (WiZ above all) the first time.
