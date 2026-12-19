@@ -12,6 +12,8 @@ DoSync is a free Android app that runs your home in your own words: *"turn off a
 the lights"*, *"set the bedroom AC to 24"*, *"put the latest video from that channel
 on the TV"*. **Your phone is the hub**: no extra device to buy, no account of ours.
 
+**New here? [Quick start](docs/QUICKSTART.md)**: from installing it to your first scene, in five steps.
+
 <p>
 <img src="capturas/01-inicio.png" width="200" alt="Home: type or say a command">
 <img src="capturas/04-dispositivos.png" width="200" alt="Devices found on the Wi-Fi">
@@ -100,13 +102,15 @@ Free to use under the [license](LICENSE). © 2026 Rodrigo Giuliani.
 **Español** · [English](#english)
 
 > La app funciona en casas reales. Algunas marcas están probadas con el aparato
-> real y otras solo con simuladores: [acá está cuál es cuál](https://github.com/giulianireg-spec/dosync-adapters/blob/main/COBERTURA.md).
+> real y otras solo con simuladores: [aquí está cuál es cuál](https://github.com/giulianireg-spec/dosync-adapters/blob/main/COBERTURA.md).
 > **Tu opinión nos ayuda muchísimo**: lo que funcionó, lo que no y lo que te gustaría que haga.
 
 DoSync es una app gratis para Android que maneja tu casa con tus propias
-palabras: *"apagá todas las luces"*, *"poné el aire del dormitorio en 24"*,
-*"poné en la tele el último video de Luisito Comunica"*. **El teléfono es el hub**:
+palabras: *"apaga todas las luces"*, *"pon el aire del cuarto en 24"*,
+*"pon en la tele el último video de Luisito Comunica"*. **El teléfono es el hub**:
 no hace falta comprar otro aparato ni crear una cuenta nuestra.
+
+**¿Recién empiezas? [Inicio rápido](docs/INICIO-RAPIDO.md)**: de instalarla a tu primera escena, en cinco pasos.
 
 ## Descargar
 
@@ -135,7 +139,7 @@ por un relevo cifrado. Ver [la guía del hub](hub/LEEME.md), paso a paso.
   italiano) sin IA y gratis, directamente en el teléfono.
 - **Con IA (opcional)**, la tuya (Claude, Gemini o ChatGPT) o Gemini Nano en el
   teléfono: busca en internet, encadena pasos, programa temporizadores y reglas
-  ("si el dormitorio pasa de 28°, prendé el aire"), crea escenas.
+  ("si el cuarto pasa de 28°, prende el aire"), crea escenas.
 - **O IA gratis en tu computadora**, con [Ollama](https://ollama.com) o LM Studio:
   sin clave ni pagos, y tus órdenes no salen de tu casa. La app la encuentra sola
   en el WiFi y elige el modelo (recomendado: `qwen3`). En Ollama activa
