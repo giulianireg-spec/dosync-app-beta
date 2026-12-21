@@ -1,5 +1,17 @@
 # Novedades · Changelog
 
+## 0.7.0 · hub 0.3.0
+
+- Las cámaras con ONVIF disparan rutinas: movimiento, y personas si la cámara las distingue · Cameras with ONVIF set off routines: motion, and people if the camera tells them apart.
+- "Solo si la cámara ve una persona, un animal o un vehículo": con un hub, mira la foto (con su detector, sin internet, o con IA) antes de avisar · "Only if the camera sees a person, an animal or a vehicle": with a hub, it looks at the photo (with its detector, offline, or with AI) before alerting.
+- Si una cámara deja de mandar sus avisos, el hub te avisa · If a camera stops sending its alerts, the hub tells you.
+- Video en vivo que arranca en más redes; las cámaras ONVIF, probadas con una cámara real · Live video that starts on more networks; ONVIF cameras tested with a real camera.
+- Usuario y contraseña (y el emparejamiento de teles, Xiaomi, Tapo, ESPHome, Roomba y cuentas) se prueban al guardarlos y se pueden cambiar después · Logins (and pairing for TVs, Xiaomi, Tapo, ESPHome, Roomba and accounts) are tested when saved and can be changed later.
+- Rutinas combinadas: varios "solo si", horario (también de 23 a 7), si hay gente, varios aparatos y cambios que duran · Combined routines: several "only if", a time window (also 23 to 7), whether someone is there, several devices and changes that last.
+- La luz, internet y el WiFi en las rutinas; cuando algo deja de responder, el aviso dice por qué · Power, internet and WiFi in routines; when something stops responding, the alert says why.
+- Órdenes más precisas y avisos privados en la pantalla bloqueada · More precise orders and private alerts on the lock screen.
+- Hub: antes de pasar a una versión nueva comprueba que arranca · Hub: it checks that a new version starts before switching to it.
+
 ## 0.6.10 · hub 0.2.3
 
 - Los lugares numerados ("Living 1", "Living 2") reciben solo su orden, también en preguntas · Numbered rooms ("Living 1", "Living 2") get only their own order, in questions too.

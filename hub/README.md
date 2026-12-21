@@ -287,6 +287,32 @@ In **Settings → DoSync hub** you can also turn on **"Alert me if contact with 
 phone can't reach the hub (a power or internet outage at home), it warns you after 5, 15 or 30
 minutes, and tells you when contact is back.
 
+When a device stops responding, the alert says why if the hub can tell: only that device, a whole
+room, the WiFi, the internet or the power. And if the hub was off for more than 10 minutes, it tells
+you from when to when once it's back.
+
+### Cameras: look at the photo before alerting
+
+A routine can ask for **"only if the camera sees a person, an animal or a vehicle"**. When the camera
+detects motion, the hub asks it for a photo and looks at it:
+
+- with its **person detector**, which runs on the hub itself, with no internet: in **Settings → DoSync
+  hub**, the owner taps **"Install the person detector"** (about 18 MB, downloaded once from this
+  repository, signed);
+- or with **AI**: the owner turns on **"Let the hub check camera photos with AI"** and passes it their
+  phone's AI, kept encrypted on the hub. It has a daily photo limit (100, 300 or 1000).
+
+With both, the detector looks first: if it's sure of what you were looking for, it alerts without
+asking the AI; if it doesn't see it or isn't sure, the AI decides. The daily limit only applies to the
+AI: the detector keeps looking. If the photo comes out black or blank (a covered or turned camera), or
+it can't tell what's there, the alert says so. The hub keeps only the photos of what it alerts about
+or couldn't make out: 7 days and 300 at most, in its data folder.
+
+The hub listens to the alerts of cameras with routines all the time (ONVIF, long polling), so the
+photo is taken as soon as motion starts. If a camera stops sending its alerts for more than 10
+minutes (no user, ONVIF off, a changed password, a drifting clock), it tells you: its routines won't
+run until it's back.
+
 ### Members and sensitive actions
 
 Members use the devices but don't change what the hub manages. To unlock a lock, open a gate or disarm the alarm, a member needs the owner's permission: in
@@ -337,7 +363,8 @@ infrared emitter:
 - Everything is encrypted (Noise NNpsk0: X25519, ChaCha20-Poly1305, SHA-256), at home and through
   the relay.
 - The hub only connects to devices on your local network, and to the internet only for the brand
-  clouds you transferred and to check for updates in this repository.
+  clouds you transferred, to check for updates in this repository, to download the person detector
+  if you install it and, if you gave it an AI for the cameras, to send it those photos.
 - The hub's data lives in `/var/lib/dosync-hub`, readable only by the service user.
 - Unlinking a phone (**Settings → DoSync hub → Unlink**) deletes its key from the hub.
 

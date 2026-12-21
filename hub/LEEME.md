@@ -290,6 +290,32 @@ En **Ajustes → Hub DoSync** también puedes prender **"Avisarme si se pierde c
 si tu teléfono no puede llegar al hub (un corte de luz o de internet en casa), te avisa a los 5, 15 o
 30 minutos, y te dice cuando vuelve el contacto.
 
+Cuando un aparato deja de responder, el aviso dice por qué si el hub puede saberlo: solo ese aparato,
+todo un ambiente, el WiFi, internet o la luz. Y si el hub estuvo apagado más de 10 minutos, al volver
+te cuenta de qué hora a qué hora.
+
+### Cámaras: mirar la foto antes de avisar
+
+Una rutina puede pedir **"solo si la cámara ve una persona, un animal o un vehículo"**. Cuando la
+cámara detecta movimiento, el hub le pide una foto y la mira:
+
+- con su **detector de personas**, que corre en el mismo hub, sin internet: en **Ajustes → Hub DoSync**,
+  el dueño toca **"Instalar el detector de personas"** (unos 18 MB, se bajan una vez de este
+  repositorio, firmados);
+- o con **IA**: el dueño prende **"Que el hub mire las fotos de las cámaras con IA"** y le pasa la IA
+  de su teléfono, guardada cifrada en el hub. Tiene un tope de fotos por día (100, 300 o 1000).
+
+Con los dos, el detector mira primero: si está seguro de lo que buscabas, avisa sin preguntarle a la
+IA; si no lo ve o duda, decide la IA. El tope del día es solo de la IA: el detector sigue mirando. Si
+la foto sale negra o pareja (una cámara tapada o girada), o no se puede saber qué hay, el aviso lo
+dice. El hub guarda solo las fotos de lo que avisa o de lo que no pudo saber: 7 días y como mucho 300,
+en la carpeta de datos.
+
+El hub escucha los avisos de las cámaras con rutinas todo el tiempo (ONVIF, con espera larga), así que
+la foto sale apenas empieza el movimiento. Si una cámara deja de mandar sus avisos por más de 10
+minutos (sin usuario, ONVIF apagado, contraseña cambiada, reloj corrido), te avisa: sus rutinas no van
+a saltar hasta que vuelva.
+
 ### Miembros y acciones delicadas
 
 Los miembros usan los aparatos, pero no cambian qué maneja el hub. Para destrabar una cerradura, abrir un portón o desarmar la alarma, un miembro necesita
@@ -338,7 +364,8 @@ función sigue disponible y te dice qué sumar, como pasa en un teléfono sin em
   hablarle. Cada teléfono tiene su propia clave, guardada en el almacenamiento seguro del teléfono.
 - Todo viaja cifrado (Noise NNpsk0: X25519, ChaCha20-Poly1305, SHA-256), en casa y por el relevo.
 - El hub solo se conecta a aparatos de la red local, y a internet solo para las nubes de las
-  marcas que transferiste y para buscar actualizaciones en este repositorio.
+  marcas que transferiste, para buscar actualizaciones en este repositorio, para bajar el detector
+  de personas si lo instalas y, si le pasaste una IA para las cámaras, para mandarle esas fotos.
 - Los datos del hub quedan en `/var/lib/dosync-hub`, que solo puede leer el usuario del servicio.
 - Desvincular un teléfono (en **Ajustes → Hub DoSync → Desvincular**) borra su clave del hub.
 
