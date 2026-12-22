@@ -1,5 +1,11 @@
 # Novedades · Changelog
 
+## 0.7.1 · hub 0.3.1
+
+- El teléfono como hub ahora reconoce personas: su detector siempre respondía "nada" · The phone as the hub now recognizes people: its detector always answered "nothing".
+- Una cámara desenchufada se nota: "cuando deja de responder" avisa, también en el hub · An unplugged camera is noticed: "when it stops responding" alerts, on the hub too.
+- El teléfono que hace de hub corre completas sus propias rutinas (la luz, el router, la foto de la cámara) · The phone that is the hub runs its own routines fully (power, the router, the camera photo).
+
 ## 0.7.0 · hub 0.3.0
 
 - Las cámaras con ONVIF disparan rutinas: movimiento, y personas si la cámara las distingue · Cameras with ONVIF set off routines: motion, and people if the camera tells them apart.
