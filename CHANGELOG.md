@@ -1,5 +1,14 @@
 # Novedades · Changelog
 
+## 0.7.2 · hub 0.3.2
+
+- Una orden nunca llega a lo que no nombraste: "Light 2" ya no apaga todas las luces y un lugar numerado sin nada ya no alcanza a otros; además, cada orden se compara con lo que dijiste antes de mover nada · An order never reaches what you didn't name: "Light 2" no longer turns off every light and an empty numbered room no longer reaches others; every order is also checked against what you said before anything moves.
+- Lugares numerados en los seis idiomas y órdenes en alemán con varios lugares · Numbered rooms in all six languages, and German orders with several places.
+- Las cámaras conservan sus avisos después de un corte de luz, y con WiFi flojo reintentan a los 2 minutos · Cameras keep their alerts after a power cut, and retry within 2 minutes on weak WiFi.
+- "Cuando se corte internet" sin avisos falsos: primero pregunta a DNS públicos y espera dos fallas seguidas · "When the internet goes down" without false alerts: it asks public DNS first and waits for two failed checks in a row.
+- Tus datos de acceso no viajan sin cifrar por internet (Home Assistant, MQTT, Homematic, Tedee, Nuki) · Your logins don't travel in the clear over the internet (Home Assistant, MQTT, Homematic, Tedee, Nuki).
+- Primeros pasos más fáciles: qué hacer si la búsqueda no encuentra nada, ejemplos de rutinas y un enlace para avisar si un aparato no anda · Easier first steps: what to do when the search finds nothing, routine examples, and a link to tell us when a device isn't working.
+
 ## 0.7.1 · hub 0.3.1
 
 - El teléfono como hub ahora reconoce personas: su detector siempre respondía "nada" · The phone as the hub now recognizes people: its detector always answered "nothing".
