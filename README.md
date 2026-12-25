@@ -83,7 +83,7 @@ The protocol behind this app is described in a peer-reviewed paper:
 **"DoSync: Governing AI-Agent Intents over Heterogeneous IoT Devices"**, Rodrigo Giuliani.
 It was accepted for the IIWOT workshop at IEEE CCNC 2027; the author withdrew it before the
 conference because he could not travel to present it, so it does not appear in the proceedings.
-[Read the paper (PDF)](paper/DoSync-IIWOT2027.pdf).
+[Read the paper (PDF)](paper/DoSync-IIWOT2027.pdf). Preprint on Zenodo: [doi.org/10.5281/zenodo.25617779](https://doi.org/10.5281/zenodo.25617779).
 
 ## About this repository
 
@@ -196,7 +196,7 @@ El protocolo en el que se basa esta app está descrito en un artículo revisado 
 **"DoSync: Governing AI-Agent Intents over Heterogeneous IoT Devices"**, Rodrigo Giuliani.
 Fue aceptado en el workshop IIWOT de IEEE CCNC 2027; el autor lo retiró antes de la conferencia
 porque no podía viajar a presentarlo, así que no figura en las actas.
-[Leer el artículo (PDF, en inglés)](paper/DoSync-IIWOT2027.pdf).
+[Leer el artículo (PDF, en inglés)](paper/DoSync-IIWOT2027.pdf). Preprint en Zenodo: [doi.org/10.5281/zenodo.25617779](https://doi.org/10.5281/zenodo.25617779).
 
 ## Sobre este repositorio
 
