@@ -40,7 +40,8 @@ If you want your home to keep responding when you leave with your phone, set up 
 - **or on a Raspberry Pi or an old computer**, with one command.
 
 Either way it runs the same engine as the app, and your everyday phone reaches it from outside
-through an encrypted relay. See [the hub guide](hub/README.md), step by step.
+through an encrypted relay. On a Raspberry Pi or a computer, with a USB Zigbee dongle, it also runs
+your Zigbee devices, without Home Assistant. See [the hub guide](hub/README.md), step by step.
 
 ## What it does
 
@@ -58,7 +59,8 @@ through an encrypted relay. See [the hub guide](hub/README.md), step by step.
 - **Scenes and routines** that run with the app closed: at a time, at sunrise or sunset, when you
   arrive or leave, or when a device changes (a temperature range, a door left open). They can **alert
   you with their own sound**, and with a hub the alert reaches you even away from home.
-- **Infrared control** with the phone's IR blaster or a Broadlink.
+- **Infrared control** with the phone's IR blaster or a Broadlink, and **radio remotes** (433 or
+  315 MHz) for gates and blinds with a Broadlink RM Pro or RM4 Pro.
 - **Sensitive actions wait for your confirmation**: unlocking a door, opening a
   gate, turning on an oven.
 
@@ -130,7 +132,8 @@ Si quieres que tu casa siga respondiendo cuando sales con el teléfono, arma un 
 - **o en una Raspberry Pi o una computadora vieja**, con un solo comando.
 
 En los dos casos corre el mismo motor que la app, y tu teléfono de siempre lo alcanza desde afuera
-por un relevo cifrado. Ver [la guía del hub](hub/LEEME.md), paso a paso.
+por un relevo cifrado. En una Raspberry Pi o una computadora, con un adaptador Zigbee USB, también
+maneja tus aparatos Zigbee, sin Home Assistant. Ver [la guía del hub](hub/LEEME.md), paso a paso.
 
 ## Qué hace
 
@@ -151,7 +154,8 @@ por un relevo cifrado. Ver [la guía del hub](hub/LEEME.md), paso a paso.
   puerta que quedó abierta). Pueden **avisarte con su propio sonido**, y con un hub el aviso te
   llega aunque estés fuera de casa.
 - **Control infrarrojo** con el emisor del teléfono o un Broadlink: biblioteca de
-  cientos de aires, teles y equipos.
+  cientos de aires, teles y equipos. Y **controles de radio** (433 o 315 MHz) de portones
+  y persianas, con un Broadlink RM Pro o RM4 Pro.
 - **Lo delicado espera tu confirmación**: abrir una cerradura o un portón, prender
   un horno.
 
@@ -171,6 +175,7 @@ cuenta de la marca.
   LG ThinQ, Samsung SmartThings, robots Roomba y Xiaomi.
 - **Puertas y persianas:** Nuki, Tedee, Somfy TaHoma, Hunter Douglas PowerView,
   Legrand / BTicino.
+- **Zigbee:** directo con el [hub DoSync](hub/) y un adaptador Zigbee USB, sin Home Assistant.
 - **Y todo lo que tengas en** Home Assistant, Zigbee2MQTT o SmartThings.
 
 Lo que no tiene WiFi, Bluetooth ni control remoto no se puede manejar desde ningún

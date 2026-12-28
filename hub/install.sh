@@ -149,8 +149,9 @@ Environment=DOSYNC_HUB_ROOT=$APP
 ExecStart=$NODE $APP/current/dosync-hub.js
 Restart=always
 RestartSec=3
-# Puede usar la red de la casa (incluido el broadcast para encontrar aparatos), nada más.
-AmbientCapabilities=CAP_NET_BIND_SERVICE CAP_NET_RAW
+# Puede usar la red de la casa (incluido el broadcast para encontrar aparatos), nada más. Sin CAP_NET_RAW:
+# el hub no usa sockets crudos (auditoría del 27/12, SEG-6).
+AmbientCapabilities=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
 ProtectSystem=full
 ProtectHome=true
@@ -164,7 +165,15 @@ systemctl daemon-reload
 systemctl enable dosync-hub >/dev/null 2>&1
 systemctl restart dosync-hub
 
-i=0; until dosync-hub estado >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 30 ] && fail "el hub no arrancó. Revisa: journalctl -u dosync-hub -n 50"; sleep 1; done
+# Si no arranca, se apaga: antes quedaba prendido y cayéndose una y otra vez (auditoría del 27/12, SIS-2).
+i=0; until dosync-hub estado >/dev/null 2>&1; do
+  i=$((i+1))
+  if [ $i -gt 30 ]; then
+    systemctl disable --now dosync-hub >/dev/null 2>&1 || true
+    fail "el hub no arrancó y lo dejé apagado. Revisa: journalctl -u dosync-hub -n 50 (y vuelve a correr este instalador)"
+  fi
+  sleep 1
+done
 
 say "Listo: el hub DoSync $VERSION está funcionando y se va a actualizar solo."
 dosync-hub vincular

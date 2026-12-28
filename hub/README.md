@@ -269,6 +269,26 @@ pairing code (or the code under its QR). The hub joins it to its own Matter netw
 in the app like any other device. Matter devices stay on the hub: they aren't handed back to the
 phone, and they're removed if you unlink the hub.
 
+### Zigbee devices
+
+With a **USB Zigbee dongle** plugged into the hub (Sonoff ZBDongle-E or ZBDongle-P, Home Assistant
+SkyConnect or Connect ZBT-1, ConBee II or III, and the others Zigbee2MQTT recognizes), the hub is the
+coordinator of its own Zigbee network, with no Home Assistant or other app. It recognizes thousands
+of models (the same catalog as Zigbee2MQTT), Tuya's Zigbee devices included.
+
+1. In **Settings → DoSync hub**, the owner taps **Use the Zigbee dongle**. The hub sets up a new
+   network on the dongle: **if the dongle already had one** (from Home Assistant, for example), **it
+   gets erased** and its devices have to be added again.
+2. Then **Add Zigbee devices** opens the network for 2 minutes: put the device in pairing mode
+   (usually, hold its button for a few seconds, or turn it on and off three times).
+
+Zigbee devices stay on the hub, like Matter ones. Sensors (door, motion, water) report instantly and
+trigger routines without waiting. The Zigbee network keys are generated on the hub and never leave it.
+
+A network coordinator (SLZB-06, or a dongle shared with ser2net) is used with
+`DOSYNC_ZIGBEE=tcp://IP:PORT` and `DOSYNC_ZIGBEE_ADAPTER=zstack` (or `ember`, depending on its chip)
+in the service. `DOSYNC_ZIGBEE=off` turns Zigbee off.
+
 ## 4. Away from home
 
 Outside your Wi-Fi, the app talks to the hub through the **DoSync encrypted relay**. The hub and
@@ -341,7 +361,8 @@ infrared emitter:
 | Infrared (ACs, TVs) | an infrared LED on the Raspberry Pi pins (LIRC) | a **Broadlink** RM4 over Wi-Fi |
 | Radio frequency 433/315 MHz | — | a **Broadlink RM4 Pro** over Wi-Fi |
 | Bluetooth | the device's Bluetooth | a device with a Wi-Fi bridge |
-| Zigbee / Z-Wave | a USB dongle with Zigbee2MQTT | the brand's bridge |
+| Zigbee | a Zigbee USB dongle plugged into the hub (see [Zigbee devices](#zigbee-devices)) | the brand's bridge, or Zigbee2MQTT |
+| Z-Wave | not yet | the brand's bridge |
 | Sensors on the pins | Raspberry Pi GPIO | — |
 
 ## Useful commands
@@ -351,10 +372,43 @@ infrared emitter:
 | `sudo dosync-hub vincular` | shows a new QR code to link a phone |
 | `sudo dosync-hub teléfonos` | lists the linked phones and which ones are owners |
 | `sudo dosync-hub dueño 2` | makes phone number 2 an owner (if you lost the owner's phone) |
+| `sudo dosync-hub volver` | lists the copies the hub keeps by itself (before each change, one a day) |
+| `sudo dosync-hub volver 2` | goes back to copy number 2 (saving how it is now first) |
 | `sudo dosync-hub estado` | tells whether the hub is running and its version |
+| `sudo dosync-hub mcp` | serves an AI agent over MCP (see below) |
 | `sudo dosync-hub version` | the installed version |
 | `sudo systemctl restart dosync-hub` | restarts the hub |
 | `journalctl -u dosync-hub -n 50` | the hub's latest log lines |
+
+## Using it from an AI agent (MCP)
+
+An AI agent that speaks MCP (Claude Desktop, for example) can see the hub's devices, read how they
+are, control them and run the scenes of its routines. It doesn't do sensitive things (unlocking,
+disarming, opening the gate): those wait, and you confirm them in the app, like what a routine
+leaves waiting.
+
+It opens no new port: the agent uses the `sudo dosync-hub mcp` command on the hub's computer. From
+another computer, over SSH (with an SSH key, no password). In Claude Desktop, under
+**Settings → Developer → Edit Config**:
+
+```json
+{
+  "mcpServers": {
+    "dosync-hub": { "command": "ssh", "args": ["pi@192.168.1.50", "sudo", "dosync-hub", "mcp"] }
+  }
+}
+```
+
+Replace `pi@192.168.1.50` with your hub's user and address. In the app's history, what the agent
+did shows as "Agent (MCP)".
+
+If `sudo` asks for your password over SSH (it does on Ubuntu; not on Raspberry Pi OS), the agent can't
+type it. Allow only that command without a password, on the hub:
+
+```sh
+echo "$(whoami) ALL=(root) NOPASSWD: /usr/local/bin/dosync-hub mcp" | sudo tee /etc/sudoers.d/dosync-hub-mcp
+sudo chmod 440 /etc/sudoers.d/dosync-hub-mcp && sudo visudo -cf /etc/sudoers.d/dosync-hub-mcp
+```
 
 ## Security
 
@@ -384,6 +438,10 @@ sudo userdel dosync-hub
   `sudo dosync-hub vincular`.
 - **The installer says the device is 32-bit**: install Raspberry Pi OS (64-bit) (Raspberry Pi
   Imager → Raspberry Pi OS (64-bit)).
+- **The hub doesn't start, or you installed it on or after 15 December 2026 and before version 0.4.0**:
+  run the installer again (the same command as above). Versions 0.2.2 to 0.3.2 crashed at start and never got to update
+  themselves. Your data stays as it was. If the installer says the hub didn't start, it leaves it
+  turned off: see what happened with `journalctl -u dosync-hub -n 50`.
 
 Another problem? Open an [issue](https://github.com/giulianireg-spec/dosync-app-beta/issues) or
 write to rgiuliani@dosync.dev.

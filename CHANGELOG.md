@@ -1,5 +1,18 @@
 # Novedades · Changelog
 
+## 0.8.0 · hub 0.4.0
+
+- Para más tarde, sin IA: "apaga las luces en 20 minutos", "prende el aire a las 7", "cancela el temporizador" · Later, without AI: "turn off the lights in 20 minutes", "turn on the AC at 7am", "cancel the timer".
+- Decir algo en un parlante con Chromecast integrado, ahora o a una hora; lo que va entre comillas nunca se toma como una orden · Say something on a speaker with Chromecast built in, now or at a set time; what's inside the quotes is never taken as an order.
+- Portones y persianas con control remoto de radio (433 o 315 MHz), con un Broadlink RM Pro o RM4 Pro · Gates and blinds with a radio remote (433 or 315 MHz), through a Broadlink RM Pro or RM4 Pro.
+- Zigbee en el hub DoSync con un adaptador USB, sin Home Assistant ni Zigbee2MQTT · Zigbee on the DoSync hub with a USB dongle, without Home Assistant or Zigbee2MQTT.
+- Copias automáticas en el teléfono y en el hub: "Volver a como estaba" · Automatic copies on the phone and on the hub: "Go back to how it was".
+- "¿La pruebo ahora?" cuando la IA arma una rutina, y rutinas "Solo si no fue DoSync" · "Shall I try it now?" when the AI makes a routine, and "Only if it wasn't DoSync" routines.
+- "Apaga la luz" sin decir dónde pregunta cuál; un número que no tiene ningún aparato ("light 2") ya no prende todas las luces · "Turn off the light" without saying where asks which one; a number no device has ("light 2") no longer turns on every light.
+- Tuya se vuelve a encontrar si cambia de dirección y ya no pide la región; más aparatos andan bien (Tuya, Shelly, Hue, Zigbee, ESPHome) · Tuya is found again when it changes address and no longer asks for the region; more devices work right (Tuya, Shelly, Hue, Zigbee, ESPHome).
+- Hub: un servidor MCP para agentes de IA, y vincular otro teléfono desde un teléfono dueño · Hub: an MCP server for AI agents, and linking another phone from an owner phone.
+- Si instalaste el hub desde el 15 de diciembre, vuelve a correr el instalador: las versiones 0.2.2 a 0.3.2 se caían al arrancar · If you installed the hub on or after December 15, run the installer again: versions 0.2.2 to 0.3.2 crashed on start.
+
 ## 0.7.2 · hub 0.3.2
 
 - Una orden nunca llega a lo que no nombraste: "Light 2" ya no apaga todas las luces y un lugar numerado sin nada ya no alcanza a otros; además, cada orden se compara con lo que dijiste antes de mover nada · An order never reaches what you didn't name: "Light 2" no longer turns off every light and an empty numbered room no longer reaches others; every order is also checked against what you said before anything moves.

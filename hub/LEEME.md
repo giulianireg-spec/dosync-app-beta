@@ -272,6 +272,27 @@ Hub DoSync**, el dueño toca **Agregar un aparato Matter** y escribe el código 
 cualquier otro aparato. Los aparatos Matter quedan en el hub: no se devuelven al teléfono, y se
 quitan si desvinculas el hub.
 
+### Aparatos Zigbee
+
+Con un **dongle Zigbee USB** enchufado al hub (Sonoff ZBDongle-E o ZBDongle-P, Home Assistant
+SkyConnect o Connect ZBT-1, ConBee II o III, y los demás que reconoce Zigbee2MQTT), el hub es el
+coordinador de su propia red Zigbee, sin Home Assistant ni otra app. Reconoce miles de modelos (el
+mismo catálogo que Zigbee2MQTT), también los Zigbee de Tuya.
+
+1. En **Ajustes → Hub DoSync**, el dueño toca **Usar el dongle Zigbee**. El hub arma una red nueva en
+   el dongle: **si el dongle ya tenía una** (de Home Assistant, por ejemplo), **se borra** y sus
+   aparatos hay que volver a sumarlos.
+2. Después, **Sumar aparatos Zigbee** abre la red 2 minutos: pon el aparato en modo de emparejamiento
+   (casi siempre, mantener apretado su botón unos segundos, o prenderlo y apagarlo tres veces).
+
+Los aparatos Zigbee quedan en el hub, como los Matter. Los sensores (puerta, movimiento, agua) avisan
+al instante y disparan las rutinas sin esperar. Las claves de la red Zigbee se generan en el hub y
+no salen de él.
+
+Un coordinador por red (SLZB-06 o un dongle compartido con ser2net) se usa con
+`DOSYNC_ZIGBEE=tcp://IP:PUERTO` y `DOSYNC_ZIGBEE_ADAPTER=zstack` (o `ember`, según su chip) en el
+servicio. `DOSYNC_ZIGBEE=off` apaga Zigbee.
+
 ## 4. Fuera de casa
 
 Fuera de tu WiFi, la app le habla al hub a través del **relevo cifrado de DoSync**. El hub abre
@@ -343,7 +364,8 @@ función sigue disponible y te dice qué sumar, como pasa en un teléfono sin em
 | Infrarrojo (aires, teles) | un LED infrarrojo en los pines de la Raspberry (LIRC) | un **Broadlink** RM4 por WiFi |
 | Radiofrecuencia 433/315 MHz | — | un **Broadlink RM4 Pro** por WiFi |
 | Bluetooth | el Bluetooth del equipo | un aparato con puente WiFi |
-| Zigbee / Z-Wave | un dongle USB con Zigbee2MQTT | el puente de la marca |
+| Zigbee | un dongle Zigbee USB enchufado al hub (ver [Aparatos Zigbee](#aparatos-zigbee)) | el puente de la marca, o Zigbee2MQTT |
+| Z-Wave | todavía no | el puente de la marca |
 | Sensores en los pines | GPIO de la Raspberry | — |
 
 ## Comandos útiles
@@ -353,10 +375,42 @@ función sigue disponible y te dice qué sumar, como pasa en un teléfono sin em
 | `sudo dosync-hub vincular` | muestra un QR nuevo para vincular un teléfono |
 | `sudo dosync-hub teléfonos` | lista los teléfonos vinculados y cuáles son dueños |
 | `sudo dosync-hub dueño 2` | hace dueño al teléfono número 2 (si perdiste el teléfono dueño) |
+| `sudo dosync-hub volver` | lista las copias que el hub guarda solo (antes de cada cambio, una por día) |
+| `sudo dosync-hub volver 2` | vuelve a la copia número 2 (antes guarda cómo está ahora) |
 | `sudo dosync-hub estado` | dice si el hub está funcionando y qué versión tiene |
+| `sudo dosync-hub mcp` | atiende a un agente de IA por MCP (ver abajo) |
 | `sudo dosync-hub version` | la versión instalada |
 | `sudo systemctl restart dosync-hub` | reinicia el hub |
 | `journalctl -u dosync-hub -n 50` | las últimas líneas del registro del hub |
+
+## Usarlo desde un agente de IA (MCP)
+
+Un agente de IA que entiende MCP (Claude Desktop, por ejemplo) puede ver los aparatos del hub,
+leer cómo están, manejarlos y correr las escenas de sus rutinas. Lo delicado (destrabar, desarmar,
+abrir el portón) no lo hace: queda esperando y lo confirmas en la app, como lo que deja una rutina.
+
+No abre ningún puerto nuevo: el agente usa el comando `sudo dosync-hub mcp` del equipo del hub.
+Desde otra computadora, por SSH (con una clave SSH, sin contraseña). En Claude Desktop, en
+**Configuración → Desarrollador → Editar configuración**:
+
+```json
+{
+  "mcpServers": {
+    "dosync-hub": { "command": "ssh", "args": ["pi@192.168.1.50", "sudo", "dosync-hub", "mcp"] }
+  }
+}
+```
+
+Cambia `pi@192.168.1.50` por el usuario y la dirección de tu hub. En el historial de la app, lo que
+hizo el agente aparece como "Agente (MCP)".
+
+Si `sudo` te pide la contraseña por SSH (en Ubuntu pasa; en Raspberry Pi OS, no), el agente no puede
+escribirla. Permite solo ese comando sin contraseña, en el hub:
+
+```sh
+echo "$(whoami) ALL=(root) NOPASSWD: /usr/local/bin/dosync-hub mcp" | sudo tee /etc/sudoers.d/dosync-hub-mcp
+sudo chmod 440 /etc/sudoers.d/dosync-hub-mcp && sudo visudo -cf /etc/sudoers.d/dosync-hub-mcp
+```
 
 ## Seguridad
 
@@ -385,6 +439,10 @@ sudo userdel dosync-hub
   `sudo dosync-hub vincular`.
 - **El instalador dice que el equipo es de 32 bits**: instala Raspberry Pi OS de 64 bits (Raspberry
   Pi Imager → Raspberry Pi OS (64-bit)).
+- **El hub no arranca, o lo instalaste desde el 15 de diciembre de 2026 y antes de la versión 0.4.0**:
+  vuelve a correr el instalador (el mismo comando de arriba). Las versiones 0.2.2 a 0.3.2 se caían al arrancar y no llegaban a
+  actualizarse solas. Tus datos quedan como estaban. Si el instalador dice que el hub no arrancó, lo
+  deja apagado: mira qué pasó con `journalctl -u dosync-hub -n 50`.
 
 ¿Otro problema? Abre un [issue](https://github.com/giulianireg-spec/dosync-app-beta/issues) o
 escribe a rgiuliani@dosync.dev.
