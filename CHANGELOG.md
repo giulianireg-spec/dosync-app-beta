@@ -1,5 +1,9 @@
 # Novedades · Changelog
 
+## hub 0.4.1
+
+- El hub ya no incluye zigbee-on-host, una librería con licencia GPL-3.0. Todo funciona igual y se actualiza solo; la app sigue siendo la 0.8.0 · The hub no longer includes zigbee-on-host, a library under the GPL-3.0 license. Everything works the same and it updates itself; the app is still 0.8.0.
+
 ## 0.8.0 · hub 0.4.0
 
 - Para más tarde, sin IA: "apaga las luces en 20 minutos", "prende el aire a las 7", "cancela el temporizador" · Later, without AI: "turn off the lights in 20 minutes", "turn on the AC at 7am", "cancel the timer".
