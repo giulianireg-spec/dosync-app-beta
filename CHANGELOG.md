@@ -1,5 +1,9 @@
 # Novedades · Changelog
 
+## hub 0.4.2
+
+- Los aparatos WiZ, LIFX, Gree, Xiaomi y Broadlink (también sus controles infrarrojos), y las luces Govee por WiFi, ahora le responden a un hub en una computadora o una Raspberry Pi: les mandaba mensajes vacíos. Se actualiza solo; la app sigue siendo la 0.8.0 · WiZ, LIFX, Gree, Xiaomi and Broadlink devices (its infrared remotes too), and Govee lights over WiFi, now answer a hub on a computer or a Raspberry Pi: it was sending them empty messages. It updates itself; the app is still 0.8.0.
+
 ## hub 0.4.1
 
 - El hub ya no incluye zigbee-on-host, una librería con licencia GPL-3.0. Todo funciona igual y se actualiza solo; la app sigue siendo la 0.8.0 · The hub no longer includes zigbee-on-host, a library under the GPL-3.0 license. Everything works the same and it updates itself; the app is still 0.8.0.
