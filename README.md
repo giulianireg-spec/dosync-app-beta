@@ -94,6 +94,7 @@ app's source code is not public. DoSync App is built on the
 [open DoSync protocol](https://dosync.dev).
 
 Free to use under the [license](LICENSE). © 2026 Rodrigo Giuliani.
+Third-party libraries and their licenses: [app](licenses/app.txt), [hub](licenses/hub.txt).
 
 ---
 
@@ -211,3 +212,4 @@ código de la app no es público. DoSync App usa el
 público en [dosync-adapters](https://github.com/giulianireg-spec/dosync-adapters).
 
 Uso gratis según la [licencia](LICENSE). © 2026 Rodrigo Giuliani.
+Librerías de terceros y sus licencias: [app](licenses/app.txt), [hub](licenses/hub.txt).
