@@ -112,6 +112,11 @@ de un **miembro** (desde la 0.6.9):
 
 Puedes cambiarlo cuando quieras con **Hacer dueño** o **Hacer miembro**, debajo de cada teléfono.
 
+Al vincular a un miembro eliges **qué puede manejar** (toda la casa o solo algunos cuartos) y **hasta
+cuándo** (siempre, un día, una semana o un mes). Lo de los demás cuartos no le aparece, y al vencer el
+plazo el hub lo desvincula solo. Para cambiarlo: **Qué maneja**, en la fila de ese teléfono. (Desde la
+0.9.0.)
+
 El código vale **una sola vez y por 10 minutos**. Para vincular otro teléfono (el de tu pareja,
 por ejemplo) o si se venció, toca **Vincular otro teléfono** en el teléfono viejo.
 
@@ -119,7 +124,8 @@ por ejemplo) o si se venció, toca **Vincular otro teléfono** en el teléfono v
 
 En tu teléfono de siempre, ve a **Ajustes → Hub DoSync → Elegir qué aparatos maneja el hub**,
 marca los aparatos (o todos) y toca **Guardar**. Viajan cifrados, junto con lo que el hub necesita
-para manejarlos. **Solo los aparatos que le pasas se pueden manejar desde afuera.** Más detalles en
+para manejarlos. Esto es para los que ya tenías: lo que agregues desde entonces pasa solo al hub (desde
+la 0.9.0). **Solo los aparatos que le pasas se pueden manejar desde afuera.** Más detalles en
 [Pasarle tus aparatos al hub](#3-pasarle-tus-aparatos-al-hub).
 
 Si también agregaste aparatos en DoSync **en el teléfono viejo**, compártelos desde ahí: en
@@ -237,8 +243,10 @@ En **Ajustes → Hub DoSync** vas a ver "Conectado", la versión del hub y cuán
 
 ## 3. Pasarle tus aparatos al hub
 
-El hub maneja **solo los aparatos que le transfieres** desde el teléfono. Así decides qué queda a
-cargo del hub.
+El hub maneja **los aparatos que le transfieres** desde el teléfono y, desde la 0.9.0, los que agregas
+después de vincularlo, que pasan solos. Lo que ya tenías antes no se mueve hasta que lo eliges, y
+puedes devolverle cualquiera al teléfono desde la misma lista. Quedan siempre en el teléfono los que
+usan su Bluetooth o su infrarrojo, y los que el hub no alcanza por la red.
 
 En **Ajustes → Hub DoSync → Elegir qué aparatos maneja el hub**, marca los aparatos (o todos) y
 toca **Guardar**. Viajan por el canal cifrado junto con lo que el hub necesita para manejarlos: las
@@ -293,6 +301,33 @@ Un coordinador por red (SLZB-06 o un dongle compartido con ser2net) se usa con
 `DOSYNC_ZIGBEE=tcp://IP:PUERTO` y `DOSYNC_ZIGBEE_ADAPTER=zstack` (o `ember`, según su chip) en el
 servicio. `DOSYNC_ZIGBEE=off` apaga Zigbee.
 
+### Aparatos Z-Wave
+
+Con un **stick Z-Wave USB** enchufado al hub (Zooz ZST10 o ZST39, Aeotec Z-Stick, Home Assistant
+Connect ZWA-2 y los demás que maneja zwave-js), el hub es el controlador de su propia red Z-Wave, sin
+Home Assistant ni otra app: llaves, dimmers, enchufes, persianas, cerraduras, portones, termostatos y
+sensores. El stick y los aparatos tienen que ser de la misma región (la frecuencia cambia entre
+América y Europa).
+
+1. En **Ajustes → Hub DoSync**, el dueño toca **Usar el stick Z-Wave**. A diferencia de Zigbee, la red
+   vive en el stick y no se borra nada: si el stick ya tenía aparatos (de otro programa), aparecen
+   solos. Los que se habían sumado con seguridad necesitan las claves de ese programa: si alguno no
+   responde, sácalo de la red (paso 3) y vuelve a sumarlo.
+2. Después, **Sumar aparatos Z-Wave** abre la red 2 minutos: pon el aparato en modo de emparejamiento
+   (casi siempre, apretar su botón una vez o tres veces seguidas). Si el aparato trae seguridad S2,
+   la app pide su PIN: los 5 primeros números del código de su etiqueta.
+3. Si no aparece ninguno, suele ser porque el aparato todavía está en otra red Z-Wave: toca **Sacarlo
+   de su red anterior** y aprieta su botón como para emparejarlo. Después, súmalo de nuevo.
+
+Los aparatos Z-Wave quedan en el hub, como los Zigbee. Las claves de la red se generan una vez en el
+hub (en su carpeta de datos, solo para su usuario) y no salen de él. Si sacas de DoSync un aparato
+que ya no contesta, sale también de la red; si contesta, queda en la red hasta que lo saques con su
+botón.
+
+Si el hub no reconoce el stick por su nombre (algunos solo dicen "CP2102N"), indícalo con
+`DOSYNC_ZWAVE=/dev/serial/by-id/...` en el servicio; uno por red, con `DOSYNC_ZWAVE=tcp://IP:PUERTO`.
+`DOSYNC_ZWAVE=off` apaga Z-Wave.
+
 ## 4. Fuera de casa
 
 Fuera de tu WiFi, la app le habla al hub a través del **relevo cifrado de DoSync**. El hub abre
@@ -303,9 +338,15 @@ el hub al vincularse. No hace falta abrir puertos en el router ni configurar nad
 ### Avisos estando afuera
 
 Una rutina con **"Avisarme con un sonido"** (por ejemplo "si el freezer pasa de −10°" o "si la cámara
-deja de responder") la corre el hub. El hub guarda el aviso y tu teléfono lo recoge en unos dos
-minutos, **aunque estés fuera de casa**, por el mismo relevo cifrado. Los avisos se pueden repetir
-cada 5, 15, 30 o 60 minutos mientras siga pasando, y quedan en Historial → Avisos.
+deja de responder") la corre el hub. El hub guarda el aviso y **todos los teléfonos vinculados** lo
+recogen, **aunque estén fuera de casa**, por el mismo relevo cifrado: los de Alarma o Sirena en un
+minuto, más o menos; los demás, en unos dos. Los avisos se pueden repetir cada 5, 15, 30 o 60 minutos
+mientras siga pasando, y quedan en Historial → Avisos.
+
+Desde la 0.9.0 llegan también a un teléfono sin rutinas propias, con la app cerrada, y cada uno elige
+cuáles no recibir: abre el aviso (desde la notificación o desde Historial) y toca **"No avisarme más
+de esto en este teléfono"**. La rutina sigue corriendo y a los demás les sigue llegando. Se vuelve a
+prender en **Ajustes → Hub DoSync**. En el teléfono que creó la rutina, se maneja en Rutinas.
 
 En **Ajustes → Hub DoSync** también puedes prender **"Avisarme si se pierde contacto con la casa"**:
 si tu teléfono no puede llegar al hub (un corte de luz o de internet en casa), te avisa a los 5, 15 o
@@ -320,20 +361,32 @@ te cuenta de qué hora a qué hora.
 Una rutina puede pedir **"solo si la cámara ve una persona, un animal o un vehículo"**. Cuando la
 cámara detecta movimiento, el hub le pide una foto y la mira:
 
-- con su **detector de personas**, que corre en el mismo hub, sin internet: en **Ajustes → Hub DoSync**,
-  el dueño toca **"Instalar el detector de personas"** (unos 18 MB, se bajan una vez de este
-  repositorio, firmados);
+- con su **detector de personas**, que corre en el mismo hub, sin internet. Viene con el hub: la
+  primera vez que arranca lo baja solo de este repositorio (unos 18 MB, firmados) y, si no hay
+  internet, vuelve a probar cada hora;
 - o con **IA**: el dueño prende **"Que el hub mire las fotos de las cámaras con IA"** y le pasa la IA
   de su teléfono, guardada cifrada en el hub. Tiene un tope de fotos por día (100, 300 o 1000).
 
 Con los dos, el detector mira primero: si está seguro de lo que buscabas, avisa sin preguntarle a la
-IA; si no lo ve o duda, decide la IA. El tope del día es solo de la IA: el detector sigue mirando. Si
+IA; si no lo ve o duda, decide la IA. Lo que ya estaba igual en las fotos de antes (un buzón, una
+maceta que parece una persona) no cuenta. El tope del día es solo de la IA: el detector sigue mirando. Si
 la foto sale negra o pareja (una cámara tapada o girada), o no se puede saber qué hay, el aviso lo
-dice. El hub guarda solo las fotos de lo que avisa o de lo que no pudo saber: 7 días y como mucho 300,
-en la carpeta de datos.
+dice. El hub guarda solo las fotos de lo que avisa, de lo que no pudo saber y de lo que vio fuera de
+la zona: 7 días y como mucho 300, en la carpeta de datos. La foto se ve en la notificación del teléfono, y
+al tocarla se abre con lo que dijo la IA: la última palabra es de quien la mira. También está en
+**Historial → Avisos** y, la de una rutina que no avisó, en **Quién hizo qué** del hub.
+
+Con **"Solo en una zona de la foto"**, se toca cada esquina de la parte que importa sobre una foto de la
+cámara (la vereda, el portón, el patio) y la rutina avisa solo si los pies de la persona (o las ruedas
+del vehículo) quedan adentro. Lo decide el detector, sin gastar en la IA. Si duda o no ve a nadie, le
+pregunta a la IA con la zona dibujada; si la cámara giró desde que se marcó, le manda dos fotos: la de
+la zona y la de ahora. Con una cámara que sigue sola lo que se mueve pasa seguido: si le apagas el
+seguimiento, la zona funciona mejor y gasta menos. Si no puede saber dónde está (sin IA, o llegó al
+tope), avisa igual.
 
 El hub escucha los avisos de las cámaras con rutinas todo el tiempo (ONVIF, con espera larga), así que
-la foto sale apenas empieza el movimiento. Si una cámara deja de mandar sus avisos por más de 10
+la foto sale apenas empieza el movimiento. Si sale movida (de noche, una cámara que gira sola para
+seguir lo que se mueve), espera un segundo y saca otra, hasta dos veces, y mira la más nítida. Si una cámara deja de mandar sus avisos por más de 10
 minutos (sin usuario, ONVIF apagado, contraseña cambiada, reloj corrido), te avisa: sus rutinas no van
 a saltar hasta que vuelva.
 
@@ -342,6 +395,30 @@ a saltar hasta que vuelva.
 Los miembros usan los aparatos, pero no cambian qué maneja el hub. Para destrabar una cerradura, abrir un portón o desarmar la alarma, un miembro necesita
 permiso del dueño: en **Ajustes → Hub DoSync**, el dueño prende **"Puede abrir cerraduras, portones y
 desarmar la alarma"** para ese teléfono. Solo el dueño ve quién hizo qué.
+
+### Qué cuartos maneja cada miembro
+
+Al vincular a un miembro, el dueño elige **Toda la casa** o **Estos cuartos**, y marca cuáles: alguien
+de la familia con su cuarto y el living, un invitado con el cuarto de huéspedes. Si eliges cuartos,
+también eliges **hasta cuándo**: siempre, un día, una semana o un mes. A esa hora el hub lo desvincula
+solo. Se cambia después con **Qué maneja**, debajo de cada teléfono.
+
+El hub no le muestra al miembro lo de los demás cuartos ni le deja manejarlo, tampoco desde fuera de
+casa. Si le cambias el nombre a un cuarto, sigue siendo suyo. Recibe los avisos de sus cuartos y los de
+la casa entera (se cortó la luz o internet, el hub estuvo apagado). Las claves de los aparatos quedan en
+el hub: por eso, a alguien que solo maneja algunos cuartos vincúlalo al hub, sin mandarle una
+invitación, que lleva las claves de todo.
+
+### Cuánto gasta la casa
+
+Si tienes al menos un aparato que mide consumo (un enchufe con medición, el medidor de la casa, los
+paneles solares), en Casa aparece lo que se está gastando ahora: "860 W ahora". Al tocarlo se abre
+**Energía**: cuánto llevas hoy contra ayer a la misma hora, los últimos 7 días y qué gastó más. Tocando
+un aparato, ves lo que gastó en cada hora de hoy.
+
+El hub lee los vatios cada minuto y anota lo gastado por hora, aunque el teléfono esté apagado. Guarda
+los últimos 35 días en el propio hub. Un miembro que maneja algunos cuartos ve solo el consumo de los
+suyos. Sin hub, la app muestra solo lo de ahora.
 
 ---
 
@@ -419,7 +496,7 @@ sudo chmod 440 /etc/sudoers.d/dosync-hub-mcp && sudo visudo -cf /etc/sudoers.d/d
 - Todo viaja cifrado (Noise NNpsk0: X25519, ChaCha20-Poly1305, SHA-256), en casa y por el relevo.
 - El hub solo se conecta a aparatos de la red local, y a internet solo para las nubes de las
   marcas que transferiste, para buscar actualizaciones en este repositorio, para bajar el detector
-  de personas si lo instalas y, si le pasaste una IA para las cámaras, para mandarle esas fotos.
+  de personas una vez y, si le pasaste una IA para las cámaras, para mandarle esas fotos.
 - Los datos del hub quedan en `/var/lib/dosync-hub`, que solo puede leer el usuario del servicio.
 - Desvincular un teléfono (en **Ajustes → Hub DoSync → Desvincular**) borra su clave del hub.
 

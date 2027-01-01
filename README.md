@@ -40,8 +40,8 @@ If you want your home to keep responding when you leave with your phone, set up 
 - **or on a Raspberry Pi or an old computer**, with one command.
 
 Either way it runs the same engine as the app, and your everyday phone reaches it from outside
-through an encrypted relay. On a Raspberry Pi or a computer, with a USB Zigbee dongle, it also runs
-your Zigbee devices, without Home Assistant. See [the hub guide](hub/README.md), step by step.
+through an encrypted relay. On a Raspberry Pi or a computer, with a USB Zigbee or Z-Wave stick, it
+also runs your Zigbee and Z-Wave devices, without Home Assistant. See [the hub guide](hub/README.md), step by step.
 
 ## What it does
 
@@ -58,7 +58,11 @@ your Zigbee devices, without Home Assistant. See [the hub guide](hub/README.md),
 - **Several homes** (yours, the beach house) and **family invited** with a one-time, encrypted code.
 - **Scenes and routines** that run with the app closed: at a time, at sunrise or sunset, when you
   arrive or leave, or when a device changes (a temperature range, a door left open). They can **alert
-  you with their own sound**, and with a hub the alert reaches you even away from home.
+  you with their own sound**, and with a hub the alert reaches every linked phone, even away from home.
+- **Camera alerts with the photo**: with a hub, a routine can check that there's a person, an animal or a vehicle,
+  and only in the part of the picture you mark. Alarm and Siren alerts get louder until you attend to them.
+- **Favorites** with what you use the most, and **how much energy** the home is using, if a device measures it.
+- **The whole home or only some rooms** for each person linked to your hub, also for a limited time.
 - **Infrared control** with the phone's IR blaster or a Broadlink, and **radio remotes** (433 or
   315 MHz) for gates and blinds with a Broadlink RM Pro or RM4 Pro.
 - **Sensitive actions wait for your confirmation**: unlocking a door, opening a
@@ -133,8 +137,8 @@ Si quieres que tu casa siga respondiendo cuando sales con el teléfono, arma un 
 - **o en una Raspberry Pi o una computadora vieja**, con un solo comando.
 
 En los dos casos corre el mismo motor que la app, y tu teléfono de siempre lo alcanza desde afuera
-por un relevo cifrado. En una Raspberry Pi o una computadora, con un adaptador Zigbee USB, también
-maneja tus aparatos Zigbee, sin Home Assistant. Ver [la guía del hub](hub/LEEME.md), paso a paso.
+por un relevo cifrado. En una Raspberry Pi o una computadora, con un adaptador USB Zigbee o Z-Wave,
+también maneja tus aparatos Zigbee y Z-Wave, sin Home Assistant. Ver [la guía del hub](hub/LEEME.md), paso a paso.
 
 ## Qué hace
 
@@ -152,8 +156,12 @@ maneja tus aparatos Zigbee, sin Home Assistant. Ver [la guía del hub](hub/LEEME
 - **Varios hogares** (tu casa, la de la playa) y **la familia invitada** con un código de un solo uso, cifrado.
 - **Escenas y rutinas** que funcionan con la app cerrada: a una hora, al amanecer o al
   atardecer, al llegar o irte de casa, o cuando un aparato cambia (un rango de temperatura, una
-  puerta que quedó abierta). Pueden **avisarte con su propio sonido**, y con un hub el aviso te
-  llega aunque estés fuera de casa.
+  puerta que quedó abierta). Pueden **avisarte con su propio sonido**, y con un hub el aviso le
+  llega a todos los teléfonos vinculados, aunque estén fuera de casa.
+- **Avisos de las cámaras con la foto**: con un hub, una rutina puede comprobar que haya una persona, un animal o
+  un vehículo, y solo en la parte de la foto que marcas. Los de Alarma o Sirena suben de volumen hasta que los atiendes.
+- **Favoritos** con lo que más usas, y **cuánta energía** consume la casa, si algún aparato la mide.
+- **Toda la casa o solo algunos cuartos** para cada persona vinculada a tu hub, también por un tiempo.
 - **Control infrarrojo** con el emisor del teléfono o un Broadlink: biblioteca de
   cientos de aires, teles y equipos. Y **controles de radio** (433 o 315 MHz) de portones
   y persianas, con un Broadlink RM Pro o RM4 Pro.
@@ -176,7 +184,8 @@ cuenta de la marca.
   LG ThinQ, Samsung SmartThings, robots Roomba y Xiaomi.
 - **Puertas y persianas:** Nuki, Tedee, Somfy TaHoma, Hunter Douglas PowerView,
   Legrand / BTicino.
-- **Zigbee:** directo con el [hub DoSync](hub/) y un adaptador Zigbee USB, sin Home Assistant.
+- **Zigbee y Z-Wave:** directo con el [hub DoSync](hub/) y un adaptador USB, sin Home Assistant. (Z-Wave,
+  probado con un controlador simulado, todavía no con uno de verdad.)
 - **Y todo lo que tengas en** Home Assistant, Zigbee2MQTT o SmartThings.
 
 Lo que no tiene WiFi, Bluetooth ni control remoto no se puede manejar desde ningún

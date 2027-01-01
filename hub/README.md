@@ -115,6 +115,11 @@ a **member's** (since 0.6.9):
 
 You can change it whenever you like with **Make owner** or **Make member**, under each phone.
 
+When you link a member you choose **what they can control** (the whole home or only some rooms) and
+**until when** (always, one day, one week or one month). Devices in the other rooms don't show up for
+them, and when the time is up the hub unlinks them on its own. To change it: **What they control**, on
+that phone's row. (Since 0.9.0.)
+
 The code is valid **once, for 10 minutes**. To link another phone (your partner's, for example) or
 if it expired, tap **Link another phone** on the old phone.
 
@@ -122,7 +127,8 @@ if it expired, tap **Link another phone** on the old phone.
 
 On your everyday phone, go to **Settings → DoSync hub → Choose which devices the hub controls**,
 check the devices (or all of them) and tap **Save**. They travel encrypted, together with what the
-hub needs to control them. **Only the devices you hand over can be controlled from outside.** More
+hub needs to control them. This is for the ones you already had: what you add from then on goes to the
+hub by itself (since 0.9.0). **Only the devices you hand over can be controlled from outside.** More
 details in [Hand your devices over to the hub](#3-hand-your-devices-over-to-the-hub).
 
 If you also added devices in DoSync **on the old phone itself**, share them from there: in
@@ -236,7 +242,10 @@ the hub's log never show it.
 
 ## 3. Hand your devices over to the hub
 
-The hub only controls **the devices you transfer** from your phone, so you decide what it handles.
+The hub controls **the devices you transfer** from your phone and, since 0.9.0, the ones you add after
+linking it, which go there by themselves. What you had before doesn't move until you choose it, and you
+can give any of them back to the phone from the same list. Devices that use the phone's Bluetooth or
+infrared, and the ones the hub can't reach over the network, always stay on the phone.
 
 In **Settings → DoSync hub → Choose which devices the hub controls**, check the devices (or all of
 them) and tap **Save**. They travel over the encrypted channel together with what the hub needs to
@@ -289,6 +298,33 @@ A network coordinator (SLZB-06, or a dongle shared with ser2net) is used with
 `DOSYNC_ZIGBEE=tcp://IP:PORT` and `DOSYNC_ZIGBEE_ADAPTER=zstack` (or `ember`, depending on its chip)
 in the service. `DOSYNC_ZIGBEE=off` turns Zigbee off.
 
+### Z-Wave devices
+
+With a **USB Z-Wave stick** plugged into the hub (Zooz ZST10 or ZST39, Aeotec Z-Stick, Home Assistant
+Connect ZWA-2 and the others zwave-js supports), the hub is the controller of its own Z-Wave network,
+with no Home Assistant or other app: switches, dimmers, plugs, shades, locks, garage doors,
+thermostats and sensors. The stick and the devices have to be from the same region (the frequency
+differs between the Americas and Europe).
+
+1. In **Settings → DoSync hub**, the owner taps **Use the Z-Wave stick**. Unlike Zigbee, the network
+   lives on the stick and nothing is erased: if the stick already had devices (from another program),
+   they show up on their own. The ones that were added with security need that program's keys: if one
+   doesn't respond, remove it from the network (step 3) and add it again.
+2. Then **Add Z-Wave devices** opens the network for 2 minutes: put the device in pairing mode
+   (usually, press its button once or three times in a row). If the device has S2 security, the app
+   asks for its PIN: the first 5 digits of the code on its label.
+3. If none shows up, it's usually because the device is still in another Z-Wave network: tap
+   **Remove it from its old network** and press its button as if to pair it. Then add it again.
+
+Z-Wave devices stay on the hub, like Zigbee ones. The network keys are generated once on the hub (in
+its data folder, readable only by its user) and never leave it. If you remove from DoSync a device
+that no longer answers, it also leaves the network; if it answers, it stays in the network until you
+remove it with its button.
+
+If the hub doesn't recognize the stick by its name (some only say "CP2102N"), point to it with
+`DOSYNC_ZWAVE=/dev/serial/by-id/...` in the service; a network one, with `DOSYNC_ZWAVE=tcp://IP:PORT`.
+`DOSYNC_ZWAVE=off` turns Z-Wave off.
+
 ## 4. Away from home
 
 Outside your Wi-Fi, the app talks to the hub through the **DoSync encrypted relay**. The hub and
@@ -299,9 +335,16 @@ on when linking. No router ports to open, nothing to set up.
 ### Alerts while you're away
 
 A routine with **"Alert me with a sound"** (for example "if the freezer goes above −10°" or "if the
-camera stops responding") runs on the hub. The hub keeps the alert and your phone picks it up within
-about two minutes, **even when you're away from home**, through the same encrypted relay. Alerts can
-repeat every 5, 15, 30 or 60 minutes while the problem lasts, and they're listed in History → Alerts.
+camera stops responding") runs on the hub. The hub keeps the alert and **every linked phone** picks it
+up, **even away from home**, through the same encrypted relay: Alarm and Siren ones in about a
+minute, the others in about two. Alerts can repeat every 5, 15, 30 or 60 minutes while the problem
+lasts, and they're listed in History → Alerts.
+
+Since 0.9.0 they also reach a phone with no routines of its own, with the app closed, and each phone
+chooses which ones it doesn't want: open the alert (from the notification or from History) and tap
+**"Don't alert me about this on this phone anymore"**. The routine keeps running and the others still
+get it. Turn it back on in **Settings → DoSync hub**. On the phone that made the routine, manage it in
+Routines.
 
 In **Settings → DoSync hub** you can also turn on **"Alert me if contact with home is lost"**: if your
 phone can't reach the hub (a power or internet outage at home), it warns you after 5, 15 or 30
@@ -316,20 +359,34 @@ you from when to when once it's back.
 A routine can ask for **"only if the camera sees a person, an animal or a vehicle"**. When the camera
 detects motion, the hub asks it for a photo and looks at it:
 
-- with its **person detector**, which runs on the hub itself, with no internet: in **Settings → DoSync
-  hub**, the owner taps **"Install the person detector"** (about 18 MB, downloaded once from this
-  repository, signed);
+- with its **person detector**, which runs on the hub itself, with no internet. It comes with the hub:
+  the first time it starts, it downloads it from this repository by itself (about 18 MB, signed) and,
+  if there's no internet, tries again every hour;
 - or with **AI**: the owner turns on **"Let the hub check camera photos with AI"** and passes it their
   phone's AI, kept encrypted on the hub. It has a daily photo limit (100, 300 or 1000).
 
 With both, the detector looks first: if it's sure of what you were looking for, it alerts without
-asking the AI; if it doesn't see it or isn't sure, the AI decides. The daily limit only applies to the
+asking the AI; if it doesn't see it or isn't sure, the AI decides. Anything that already looked the
+same in earlier photos (a mailbox, a plant that looks like a person) doesn't count. The daily limit only applies to the
 AI: the detector keeps looking. If the photo comes out black or blank (a covered or turned camera), or
-it can't tell what's there, the alert says so. The hub keeps only the photos of what it alerts about
-or couldn't make out: 7 days and 300 at most, in its data folder.
+it can't tell what's there, the alert says so. The hub keeps only the photos of what it alerts about,
+couldn't make out, or saw outside the zone: 7 days and 300 at most, in its data folder. The photo
+shows in the phone's notification, and tapping it opens it with what the AI said: whoever looks at it
+has the last word. It's also in **History → Alerts** and, for a routine that didn't alert, in the
+hub's **Who did what**.
+
+With **"Only in a zone of the picture"**, you tap each corner of the part that matters on a photo from
+the camera (the sidewalk, the gate, the yard), and the routine alerts only if the person's feet (or the
+vehicle's wheels) are inside it. The detector decides, with no AI request. If it isn't sure or sees
+nobody, it asks the AI with the zone drawn on the photo; if the camera has turned since you marked it,
+it sends two photos: the one with the zone and the one from now. That happens often with a camera that
+follows what moves by itself: with its tracking turned off, the zone works better and costs less. If it
+can't tell where they are (no AI, or it hit the limit), it alerts anyway.
 
 The hub listens to the alerts of cameras with routines all the time (ONVIF, long polling), so the
-photo is taken as soon as motion starts. If a camera stops sending its alerts for more than 10
+photo is taken as soon as motion starts. If it comes out blurred (at night, a camera that turns by
+itself to follow what moves), it waits a second and takes another, up to twice, and looks at the
+sharpest. If a camera stops sending its alerts for more than 10
 minutes (no user, ONVIF off, a changed password, a drifting clock), it tells you: its routines won't
 run until it's back.
 
@@ -338,6 +395,30 @@ run until it's back.
 Members use the devices but don't change what the hub manages. To unlock a lock, open a gate or disarm the alarm, a member needs the owner's permission: in
 **Settings → DoSync hub**, the owner turns on **"Can unlock locks and gates and disarm the alarm"** for
 that phone. Only the owner sees who did what.
+
+### Which rooms each member controls
+
+When linking a member, the owner picks **Whole home** or **These rooms**, and ticks which ones: someone
+in the family with their room and the living room, a guest with the guest room. If you pick rooms, you
+also pick **until when**: always, one day, one week or one month. At that time the hub unlinks them on
+its own. You change it later with **What they control**, under each phone.
+
+The hub doesn't show the member what's in the other rooms or let them control it, from outside the home
+either. If you rename a room, it's still theirs. They get the alerts from their rooms and the ones about
+the whole home (the power or internet went out, the hub was off). The devices' keys stay on the hub: so
+link someone who only controls some rooms to the hub, without sending them an invitation, which carries
+the keys to everything.
+
+### How much the home uses
+
+If you have at least one device that measures usage (a plug with metering, the home's meter, solar
+panels), Home shows what's being used right now: "860 W now". Tapping it opens **Energy**: how much
+you've used today against yesterday by the same time, the last 7 days and what used the most. Tap a
+device to see what it used in each hour of today.
+
+The hub reads the watts every minute and records what was used per hour, even while your phone is off.
+It keeps the last 35 days on the hub itself. A member who controls some rooms only sees the usage of
+theirs. Without a hub, the app shows only what's happening now.
 
 ---
 
@@ -418,7 +499,7 @@ sudo chmod 440 /etc/sudoers.d/dosync-hub-mcp && sudo visudo -cf /etc/sudoers.d/d
   the relay.
 - The hub only connects to devices on your local network, and to the internet only for the brand
   clouds you transferred, to check for updates in this repository, to download the person detector
-  if you install it and, if you gave it an AI for the cameras, to send it those photos.
+  once and, if you gave it an AI for the cameras, to send it those photos.
 - The hub's data lives in `/var/lib/dosync-hub`, readable only by the service user.
 - Unlinking a phone (**Settings → DoSync hub → Unlink**) deletes its key from the hub.
 

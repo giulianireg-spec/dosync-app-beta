@@ -1,5 +1,21 @@
 # Novedades · Changelog
 
+## 0.9.0 · hub 0.5.0
+
+- Los avisos de las cámaras traen la foto que se miró: se ve en la notificación, se abre al tocarla y queda en Historial. · Camera alerts bring the photo that was checked: it shows in the notification, opens with a tap and stays in History.
+- "Solo en una zona de la foto": marcas sobre la foto la parte que te importa y avisa solo si alguien pisa ahí, no por quien pasa por la calle. Sirve con cualquier cámara. · "Only in a zone of the picture": you mark the part that matters on the camera's photo, and it alerts only if someone steps in it, not for people passing on the street. It works with any camera.
+- Menos avisos falsos con un hub: si la foto sale movida saca otra, y lo que ya estaba ahí (un buzón, una maceta, un auto estacionado) no cuenta como alguien que llega. El detector de personas viene con el hub, sin instalar nada. · Fewer false alerts with a hub: a blurred photo is taken again, and something that was already there (a mailbox, a plant, a parked car) doesn't count as someone arriving. The person detector comes with the hub, with nothing to install.
+- Los avisos con sonido Alarma o Sirena suben de volumen hasta que los atiendes, con Ver y Silenciar en la notificación. Al abrirlos puedes marcar una falsa alarma, llamar a emergencias o hacer sonar una sirena. · Alerts with the Alarm or Siren sound get louder until you attend to them, with View and Silence on the notification. Opening one lets you mark a false alarm, call emergency services or sound a siren.
+- Sirena por el parlante de la cámara, por la red de tu casa, si la cámara lo permite. · A siren through the camera's speaker, over your home network, if the camera allows it.
+- Favoritos en Casa: se arma solo con lo que más usas, y puedes fijar u ocultar lo que quieras. · Favorites on Home: it fills itself with what you use the most, and you can pin or hide anything.
+- Energía: cuánto consume la casa ahora y, con un hub, hoy contra ayer, los últimos 7 días y qué gastó más. Aparece solo si algún aparato mide su consumo. · Energy: how much the home is using now and, with a hub, today against yesterday, the last 7 days and what used the most. It shows only if a device measures its usage.
+- Con un hub, cada miembro puede manejar toda la casa o solo algunos cuartos, y el acceso de un invitado se termina solo. · With a hub, each member can control the whole home or only some rooms, and a guest's access ends on its own.
+- Los avisos del hub llegan a todos los teléfonos vinculados, aunque estén dormidos, con la app cerrada y sin rutinas propias. Cada teléfono puede apagar los que no quiera, sin cambiar la rutina. · The hub's alerts reach every linked phone, even asleep, with the app closed and no routines of its own. Each phone can turn off the ones it doesn't want, without changing the routine.
+- Lo que agregas cuando ya tienes un hub pasa al hub solo. · What you add once you have a hub goes to the hub by itself.
+- Z-Wave en el hub DoSync con un adaptador USB, sin Home Assistant ni Z-Wave JS UI. Probado con un controlador simulado, todavía no con uno de verdad: si lo pruebas, cuéntame cómo te fue. · Z-Wave on the DoSync hub with a USB stick, without Home Assistant or Z-Wave JS UI. Tested with a simulated controller, not with a real stick yet: if you try it, tell me how it went.
+- "Apaga las luces de la casa" alcanza a todas, en los seis idiomas, también si un cuarto se llama "Casa" o un aparato "Luces". · "Turn off the lights of the house" reaches all of them, in the six languages, also when a room is called "House" or a device "Lights".
+- Ayuda y soporte en Ajustes: guías con buscador, cómo escribirme y las licencias de terceros. · Help and support in Settings: guides with a search box, how to write to me and the third-party licenses.
+
 ## hub 0.4.2
 
 - Los aparatos WiZ, LIFX, Gree, Xiaomi y Broadlink (también sus controles infrarrojos), y las luces Govee por WiFi, ahora le responden a un hub en una computadora o una Raspberry Pi: les mandaba mensajes vacíos. Se actualiza solo; la app sigue siendo la 0.8.0 · WiZ, LIFX, Gree, Xiaomi and Broadlink devices (its infrared remotes too), and Govee lights over WiFi, now answer a hub on a computer or a Raspberry Pi: it was sending them empty messages. It updates itself; the app is still 0.8.0.
